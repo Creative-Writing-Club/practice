@@ -1,0 +1,298 @@
+{
+ "chrome": "159.0.8154.112",
+ "date": "2026-12-28",
+ "results": [
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 167.80000000001746,
+    "gone": 3657.9000000000233
+   },
+   "site": "main-04dfaba",
+   "N": 0,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 1795984,
+   "marker": true,
+   "custom": 885525,
+   "baseline": 909256,
+   "articles": 511,
+   "sp": {
+    "seen": 224.19999999998254,
+    "gone": 3670.2999999999884
+   },
+   "site": "main-04dfaba",
+   "N": 500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 511,
+   "second_marker": true
+  },
+  {
+   "total": 3589292,
+   "marker": true,
+   "custom": 1770997,
+   "baseline": 1817092,
+   "articles": 1011,
+   "sp": {
+    "seen": 342.8999999999942,
+    "gone": 3739.2000000000116
+   },
+   "site": "main-04dfaba",
+   "N": 1000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 1011,
+   "second_marker": true
+  },
+  {
+   "total": 2659261,
+   "marker": true,
+   "custom": 2658058,
+   "baseline": 0,
+   "articles": 1511,
+   "sp": {
+    "seen": 448.3999999999942,
+    "gone": 3817.899999999994
+   },
+   "site": "main-04dfaba",
+   "N": 1500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 1511,
+   "second_marker": true
+  },
+  {
+   "total": 3545725,
+   "marker": true,
+   "custom": 3544522,
+   "baseline": 0,
+   "articles": 2011,
+   "sp": {
+    "seen": 522.8000000000175,
+    "gone": 3846.4000000000233
+   },
+   "site": "main-04dfaba",
+   "N": 2000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 2011,
+   "second_marker": true
+  },
+  {
+   "total": 4432215,
+   "marker": true,
+   "custom": 4431012,
+   "baseline": 0,
+   "articles": 2511,
+   "sp": {
+    "seen": 685.2999999999884,
+    "gone": 3957.899999999994
+   },
+   "site": "main-04dfaba",
+   "N": 2500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 2511,
+   "second_marker": true
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 546.2000000000116,
+    "gone": 4040.399999999994
+   },
+   "site": "main-04dfaba",
+   "N": 3000,
+   "errors": [
+    "Failed to execute 'setItem' on 'Storage': Setting the value of 'wl_articles_custom' exceeded the quota.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 750,
+    "gone": 4252
+   },
+   "site": "main-04dfaba",
+   "N": 4000,
+   "errors": [
+    "Failed to execute 'setItem' on 'Storage': Setting the value of 'wl_articles_custom' exceeded the quota.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 222,
+    "gone": 3753.2000000000116
+   },
+   "site": "v1.1.1",
+   "N": 0,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 886728,
+   "marker": true,
+   "custom": 885525,
+   "baseline": 0,
+   "articles": 511,
+   "sp": {
+    "seen": 154,
+    "gone": 3684.5
+   },
+   "site": "v1.1.1",
+   "N": 500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 511,
+   "second_marker": true
+  },
+  {
+   "total": 1772200,
+   "marker": true,
+   "custom": 1770997,
+   "baseline": 0,
+   "articles": 1011,
+   "sp": {
+    "seen": 316.19999999998254,
+    "gone": 3716.2999999999884
+   },
+   "site": "v1.1.1",
+   "N": 1000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 1011,
+   "second_marker": true
+  },
+  {
+   "total": 2659261,
+   "marker": true,
+   "custom": 2658058,
+   "baseline": 0,
+   "articles": 1511,
+   "sp": {
+    "seen": 255.5,
+    "gone": 3786.2000000000116
+   },
+   "site": "v1.1.1",
+   "N": 1500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 1511,
+   "second_marker": true
+  },
+  {
+   "total": 3545725,
+   "marker": true,
+   "custom": 3544522,
+   "baseline": 0,
+   "articles": 2011,
+   "sp": {
+    "seen": 526.1999999999825,
+    "gone": 3841.2999999999884
+   },
+   "site": "v1.1.1",
+   "N": 2000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 2011,
+   "second_marker": true
+  },
+  {
+   "total": 4432215,
+   "marker": true,
+   "custom": 4431012,
+   "baseline": 0,
+   "articles": 2511,
+   "sp": {
+    "seen": 397.8999999999651,
+    "gone": 3918.5
+   },
+   "site": "v1.1.1",
+   "N": 2500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 2511,
+   "second_marker": true
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 393.9000000000233,
+    "gone": 3908.5
+   },
+   "site": "v1.1.1",
+   "N": 3000,
+   "errors": [
+    "Failed to execute 'setItem' on 'Storage': Setting the value of 'wl_articles_custom' exceeded the quota.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 727.1999999999534,
+    "gone": 4235.5
+   },
+   "site": "v1.1.1",
+   "N": 4000,
+   "errors": [
+    "Failed to execute 'setItem' on 'Storage': Setting the value of 'wl_articles_custom' exceeded the quota.",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  }
+ ]
+}

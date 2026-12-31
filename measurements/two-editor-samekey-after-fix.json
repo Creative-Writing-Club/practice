@@ -1,0 +1,43 @@
+{
+ "commit": "fd4ab64+fix",
+ "node": "v22.24.0",
+ "results": [
+  {
+   "variant": "B pushes without pulling",
+   "server": [
+    "base",
+    "x",
+    "y"
+   ],
+   "readerC": [
+    "base",
+    "x",
+    "y"
+   ],
+   "B_status": "synced"
+  },
+  {
+   "variant": "B pulls, then pushes",
+   "server": [
+    "base",
+    "x",
+    "y"
+   ],
+   "readerC": [
+    "base",
+    "x",
+    "y"
+   ],
+   "B_status": "synced"
+  },
+  {
+   "variant": "control: article vs video (different keys)",
+   "keys": [
+    "wl_articles_custom",
+    "wl_articles_deleted",
+    "wl_videos_custom",
+    "wl_videos_deleted"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "suite": "a11y",
+    "status": "ok",
+    "checks": 80,
+    "failures": 0,
+    "seconds": 8.2,
+    "peakRssMiB": 472
+  },
+  {
+    "suite": "articles",
+    "status": "ok",
+    "checks": 34,
+    "failures": 0,
+    "seconds": 16.4,
+    "peakRssMiB": 1008
+  },
+  {
+    "suite": "breaking",
+    "status": "ok",
+    "checks": 8,
+    "failures": 0,
+    "seconds": 22.5,
+    "peakRssMiB": 974
+  },
+  {
+    "suite": "bundle",
+    "status": "ok",
+    "checks": 39,
+    "failures": 0,
+    "seconds": 22,
+    "peakRssMiB": 910
+  },
+  {
+    "suite": "content",
+    "status": "ok",
+    "checks": 67,
+    "failures": 0,
+    "seconds": 34.2,
+    "peakRssMiB": 1488
+  },
+  {
+    "suite": "crossword",
+    "status": "ok",
+    "checks": 38,
+    "failures": 0,
+    "seconds": 5.3,
+    "peakRssMiB": 340
+  },
+  {
+    "suite": "custom",
+    "status": "ok",
+    "checks": 34,
+    "failures": 0,
+    "seconds": 21.9,
+    "peakRssMiB": 899
+  },
+  {
+    "suite": "favicon",
+    "status": "ok",
+    "checks": 39,
+    "failures": 0,
+    "seconds": 4.8,
+    "peakRssMiB": 301
+  },
+  {
+    "suite": "interact",
+    "status": "ok",
+    "checks": 14,
+    "failures": 0,
+    "seconds": 6.2,
+    "peakRssMiB": 432
+  },
+  {
+    "suite": "layout",
+    "status": "ok",
+    "checks": 62,
+    "failures": 0,
+    "seconds": 6.4,
+    "peakRssMiB": 439
+  },
+  {
+    "suite": "lint",
+    "status": "ok",
+    "checks": 91,
+    "failures": 0,
+    "seconds": 0.3,
+    "peakRssMiB": 118
+  },
+  {
+    "suite": "ownership",
+    "status": "ok",
+    "checks": 12,
+    "failures": 0,
+    "seconds": 13,
+    "peakRssMiB": 710
+  },
+  {
+    "suite": "pages",
+    "status": "ok",
+    "checks": 185,
+    "failures": 0,
+    "seconds": 14.2,
+    "peakRssMiB": 707
+  },
+  {
+    "suite": "publish",
+    "status": "ok",
+    "checks": 33,
+    "failures": 0,
+    "seconds": 23.6,
+    "peakRssMiB": 1136
+  },
+  {
+    "suite": "reader",
+    "status": "ok",
+    "checks": 16,
+    "failures": 0,
+    "seconds": 19.8,
+    "peakRssMiB": 989
+  },
+  {
+    "suite": "schedule",
+    "status": "ok",
+    "checks": 21,
+    "failures": 0,
+    "seconds": 21.1,
+    "peakRssMiB": 1059
+  },
+  {
+    "suite": "security",
+    "status": "ok",
+    "checks": 12,
+    "failures": 0,
+    "seconds": 6.8,
+    "peakRssMiB": 379
+  },
+  {
+    "suite": "sports",
+    "status": "ok",
+    "checks": 24,
+    "failures": 0,
+    "seconds": 5.2,
+    "peakRssMiB": 338
+  },
+  {
+    "suite": "stable",
+    "status": "ok",
+    "checks": 50,
+    "failures": 0,
+    "seconds": 1.7,
+    "peakRssMiB": 176
+  },
+  {
+    "suite": "storage",
+    "status": "ok",
+    "checks": 17,
+    "failures": 0,
+    "seconds": 9.9,
+    "peakRssMiB": 599
+  },
+  {
+    "suite": "stories",
+    "status": "ok",
+    "checks": 33,
+    "failures": 0,
+    "seconds": 2.1,
+    "peakRssMiB": 209
+  },
+  {
+    "suite": "subscribe",
+    "status": "ok",
+    "checks": 83,
+    "failures": 0,
+    "seconds": 8.6,
+    "peakRssMiB": 438
+  },
+  {
+    "suite": "sync",
+    "status": "ok",
+    "checks": 34,
+    "failures": 0,
+    "seconds": 39,
+    "peakRssMiB": 1832
+  },
+  {
+    "suite": "tags",
+    "status": "ok",
+    "checks": 47,
+    "failures": 0,
+    "seconds": 50.7,
+    "peakRssMiB": 2170
+  },
+  {
+    "suite": "upcoming",
+    "status": "ok",
+    "checks": 40,
+    "failures": 0,
+    "seconds": 35.5,
+    "peakRssMiB": 1213
+  },
+  {
+    "suite": "wxr",
+    "status": "ok",
+    "checks": 47,
+    "failures": 0,
+    "seconds": 2.6,
+    "peakRssMiB": 233
+  }
+]

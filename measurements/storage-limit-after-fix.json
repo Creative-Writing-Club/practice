@@ -1,0 +1,96 @@
+{
+ "chrome": "159.0.8154.112",
+ "date": "2026-12-29",
+ "results": [
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 222.40000000002328,
+    "gone": 2285.8000000000466
+   },
+   "site": "after-fix",
+   "N": 0,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 55,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 11,
+   "sp": {
+    "seen": 144.69999999995343,
+    "gone": 2242.7999999999884
+   },
+   "site": "after-fix",
+   "N": 0,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 11,
+   "second_marker": false
+  },
+  {
+   "total": 4432215,
+   "marker": true,
+   "custom": 4431012,
+   "baseline": 0,
+   "articles": 2511,
+   "sp": {
+    "seen": 1030.2999999999884,
+    "gone": 2805.2000000000116
+   },
+   "site": "after-fix",
+   "N": 2500,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 2511,
+   "second_marker": true
+  },
+  {
+   "total": 1179,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 3011,
+   "sp": {
+    "seen": 894.9000000000233,
+    "gone": 2638.100000000035
+   },
+   "site": "after-fix",
+   "N": 3000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 3011,
+   "second_marker": false
+  },
+  {
+   "total": 1179,
+   "marker": false,
+   "custom": 0,
+   "baseline": 0,
+   "articles": 4011,
+   "sp": {
+    "seen": 1352.600000000035,
+    "gone": 3033.3000000000466
+   },
+   "site": "after-fix",
+   "N": 4000,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "second_page_articles": 4011,
+   "second_marker": false
+  }
+ ]
+}

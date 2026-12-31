@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" data-wl-name="The Wildcat Times" data-wl-school="East High School">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brand design — The Wildcat Times</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css" />
+<script src="storage.js"></script>
+<script src="schedule.js"></script>
+<script src="config.js"></script>
+<script src="brand-store.js"></script>
+<script src="published-content.js"></script>
+<script src="content-bundle.js"></script>
+<script src="brand.js"></script>
+<script src="sections-store.js"></script>
+<script src="story-url.js"></script>
+<script src="nav.js"></script>
+<style>
+  .ed-tabs { display: flex; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  .ed-tabs a { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 600; padding: 10px 16px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+  .ed-tabs a.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 10px 16px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .btn-primary:hover { filter: brightness(0.92); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; }
+  .btn-ghost:hover { background: var(--cream); }
+  .btn-danger { background: none; color: #b8002a; border: 1px solid #b8002a; padding: 6px 10px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; }
+  .badge-custom { display: inline-block; background: var(--accent); color: #fff; font-size: 10px; padding: 2px 6px; margin-left: 6px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; vertical-align: middle; }
+
+  .ed-form label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+  .ed-form input[type="text"], .ed-form input[type="email"], .ed-form input[type="number"], .ed-form select {
+    display: block; width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid var(--rule);
+    font-family: inherit; font-size: 14px; background: #fafafa; box-sizing: border-box;
+  }
+  .ed-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Panels — one per group of settings. */
+  .bp { border: 1px solid var(--rule); padding: 20px 22px; margin-bottom: 16px; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .bp > h3 { font-family: Georgia, serif; font-size: 19px; margin: 0 0 4px; }
+  .bp > .bp-hint { font-size: 12px; color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
+
+  /* Newsletter panel */
+  .sub-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  a.btn-ghost { display: inline-block; text-decoration: none; }
+  /* Author styles beat the UA's [hidden] rule, so display must be undone by
+     hand or `hidden` on the Sheet link would do nothing. */
+  a.btn-ghost[hidden] { display: none; }
+  /* Tab icon */
+  .fav-preview { display: flex; align-items: center; gap: 14px; background: var(--paper);
+    border: 1px dashed var(--rule); padding: 14px 16px; margin-bottom: 14px; }
+  .fav-preview img { display: block; width: 48px; height: 48px; object-fit: contain; background: none; }
+  .fav-preview-note { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+  .fav-preview-note .field-note { margin-top: 0; }
+  .fav-actions { margin: -6px 0 14px; }
+  .fav-actions[hidden] { display: none; }
+  /* Letters are what the icon IS until an upload replaces it; dimming says so
+     without hiding the values an editor would get back on Remove. */
+  #fav-letters.is-replaced { opacity: 0.45; }
+
+  /* How-to, folded away until asked for. */
+  .sub-guide { border: 1px solid var(--rule); background: var(--cream); margin-bottom: 18px; }
+  .sub-guide > summary { cursor: pointer; padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .sub-guide > summary:hover { text-decoration: underline; }
+  .sub-guide > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sub-guide-body { padding: 0 16px 14px; font-size: 13px; line-height: 1.6; }
+  .sub-guide-body ol { margin: 0 0 14px; padding-left: 20px; }
+  .sub-guide-body ol ol { margin: 6px 0 0; }
+  .sub-guide-body li { margin-bottom: 5px; }
+  .sub-guide-body h4 { font-family: Georgia, serif; font-size: 15px; margin: 16px 0 6px; }
+  .sub-guide-body h4:first-child { margin-top: 0; }
+  .sub-guide-body code { background: var(--paper); border: 1px solid var(--rule); padding: 1px 5px; font-size: 12px; word-break: break-all; }
+  .sub-guide-note { border-left: 3px solid var(--accent); padding: 8px 12px; margin: 12px 0; background: var(--paper); }
+  .sub-guide-warn { border-left: 3px solid #b8002a; padding: 8px 12px; margin: 12px 0; background: var(--paper); }
+  .sub-status { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; font-size: 13px; line-height: 1.55; }
+  .sub-status p { margin: 0 0 6px; }
+  .sub-status p:last-child { margin-bottom: 0; }
+  /* Drift = the form says one thing, the deployed config.js says another.
+     Red, because readers are not getting what the editor is looking at. */
+  .sub-drift { color: #b8002a; }
+  /* Pending = the change is real and on its way. Not a warning — the same red
+     here would train editors to read every status line as a problem. */
+  .sub-pending { color: var(--muted); }
+  .sub-msg.ok { color: var(--accent); }
+  .sub-msg.err { color: #b8002a; }
+
+  /* Scope warning — the single most important thing on this page. */
+  .scope-note { border: 1px solid var(--rule); border-left: 4px solid #b8002a; background: var(--cream);
+    padding: 14px 16px; margin-bottom: 18px; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px; line-height: 1.55; }
+  .scope-note strong { color: #b8002a; }
+
+  /* Flourish */
+  .orn-preview { display: flex; align-items: center; justify-content: center; gap: 40px;
+    background: var(--paper); border: 1px dashed var(--rule); padding: 18px; margin-top: 4px; min-height: 92px; }
+  .orn-preview .slot img { display: block; height: auto; }
+  .orn-preview .slot.mirrored img { transform: scaleX(-1); }
+  .orn-preview .slot span { font-size: 34px; line-height: 1; }
+  .orn-empty { color: var(--muted); font-size: 13px; font-style: italic; }
+  .swatch-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .swatch-row input[type="color"] { width: 46px; height: 38px; padding: 0; border: 1px solid var(--rule); background: none; cursor: pointer; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .checkbox-row input { width: auto; margin: 0; }
+  .checkbox-row label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+  .field-note { font-size: 11px; color: var(--muted); text-transform: none; letter-spacing: 0; margin-top: 3px; line-height: 1.45; }
+
+  .theme-presets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .preset-swatch { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--rule); padding: 6px 12px 6px 6px; cursor: pointer; font-family: inherit; font-size: 13px; color: var(--ink); }
+  .preset-swatch:hover { border-color: var(--ink); }
+  .preset-dots { display: inline-flex; }
+  .preset-dots span { width: 15px; height: 15px; border: 1px solid rgba(0,0,0,0.18); margin-right: -3px; border-radius: 2px; }
+  .preset-name { font-weight: 600; }
+
+  .font-pairs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .font-pair { border: 1px solid var(--rule); background: #fff; padding: 10px 14px; cursor: pointer; text-align: left; min-width: 128px; }
+  .font-pair:hover { border-color: var(--ink); }
+  .font-pair.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .font-pair .fp-name { display: block; font-size: 22px; line-height: 1.05; color: var(--ink); }
+  .font-pair .fp-label { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+  .contact-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: start; }
+  .contact-row input { margin-top: 0; }
+
+  .save-bar { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--rule);
+    padding: 14px 0; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif; }
+  .save-msg { font-size: 13px; color: var(--muted); }
+  .save-msg.err { color: #b8002a; }
+  .save-msg.ok { color: #1c7a34; }
+</style>
+<link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header>
+<div class="topbar"><div class="topbar-inner"><div><a href="#" class="topbar-cta">Subscribe</a></div><div></div></div></div>
+
+<div class="masthead">
+  <div class="masthead-ornament left" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <div class="masthead-ornament right" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <h1><a href="index.html">The Student Times</a></h1>
+  <div class="dateline">YOUR SCHOOL</div>
+</div>
+</header>
+
+<nav class="sectionnav">
+  <div class="sectionnav-inner"></div>
+</nav>
+
+<main id="main-content" class="container">
+  <div class="section-header brand-header">
+    <div>
+      <h2>Editor Dashboard</h2>
+      <p class="brand-subtitle">Site-wide look &amp; feel, not a content section. Changes here affect every page.</p>
+    </div>
+    <span class="see-all" id="welcome"></span>
+  </div>
+
+  <div id="no-access" class="account-prompt" style="display:none;">
+    You need <strong>editor</strong> access to change the paper's design.
+    <a href="#" id="prompt-preview">Enter editor preview.</a>
+  </div>
+
+  <div id="editor-view" style="display:none;">
+    <div class="ed-tabs">
+      <a href="editor-content.html">Content</a>
+      <a href="editor-schedule.html">Schedule</a>
+      <a href="editor-staff.html">Staff &amp; Writers</a>
+      <a href="editor-brand.html" class="ed-tab-brand active">Brand design</a>
+    </div>
+
+    <div class="scope-note">
+      <strong>These changes are saved in this browser only.</strong> They let you
+      see and fine-tune your design right away, but readers still see the original
+      design. To make it permanent for everyone, click <em>Download config</em> at
+      the bottom and send the file(s) to whoever manages your site — that is a
+      one-time step.
+    </div>
+
+    <div class="ed-form">
+
+      <!-- ── Names ─────────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Names</h3>
+        <p class="bp-hint">Shown in the masthead, the browser tab, and under the masthead.</p>
+        <label>Paper name
+          <input type="text" id="f-name" placeholder="The Riverside Register">
+        </label>
+        <div class="row-2">
+          <label>School
+            <input type="text" id="f-school" placeholder="Riverside High School">
+          </label>
+          <label>Tagline
+            <input type="text" id="f-tagline" placeholder="Student Press Since 1998">
+          </label>
+        </div>
+        <div class="row-2">
+          <label>Splash word
+            <input type="text" id="f-splash" placeholder="RIVERSIDE" maxlength="16">
+            <span class="field-note">The big word behind the name on the opening splash — usually the school's short name.</span>
+          </label>
+          <label>Sports team name
+            <input type="text" id="f-hometeam" placeholder="Riverside">
+            <span class="field-note">Your team's name in the bracket data — it's highlighted in the sports brackets.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ── Flourish ──────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Masthead flourish</h3>
+        <p class="bp-hint">
+          The artwork on either side of your paper's name. Upload your own — a crest,
+          a logo, a drawing. Your file keeps its own colors, so it looks exactly as
+          you made it. SVG stays sharpest; PNG, JPG, and WEBP also work.
+        </p>
+
+        <div class="orn-preview" id="orn-preview" aria-live="polite"></div>
+        <p class="field-note" style="margin-bottom:14px;">Preview: this is how it sits beside the masthead.</p>
+
+        <label>Upload artwork
+          <input type="file" id="f-orn-file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/avif">
+          <span class="field-note">Keep it under 500 KB if you can. Large files can fill up browser storage.</span>
+        </label>
+
+        <div class="row-2">
+          <label>Width on screen
+            <input type="number" id="f-orn-width" min="16" max="240" step="1">
+            <span class="field-note">In pixels. Height follows your artwork's own shape.</span>
+          </label>
+          <label>Strength
+            <input type="number" id="f-orn-opacity" min="0" max="100" step="5">
+            <span class="field-note">0–100. Lower is more subtle.</span>
+          </label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="f-orn-mirror">
+          <label for="f-orn-mirror">Mirror the right-hand copy so the two face each other</label>
+        </div>
+        <p class="field-note" style="margin:-8px 0 14px;">
+          Good for a leaf or a vine. Turn this <strong>off</strong> for a crest or logo
+          with text — it reads backwards when flipped.
+        </p>
+
+        <button class="btn-ghost" type="button" id="orn-remove">Remove flourish</button>
+        <button class="btn-ghost" type="button" id="orn-revert">Back to the default</button>
+      </section>
+
+      <!-- ── Color ─────────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>School color</h3>
+        <p class="bp-hint">
+          Used for the masthead rule, links, and buttons. Your flourish is not
+          affected — it always keeps its own colors.
+        </p>
+        <label>Palette</label>
+        <div class="theme-presets" id="theme-presets"></div>
+        <label for="f-accent" style="margin-top:14px;">Accent (school color)</label>
+        <span class="swatch-row">
+          <input type="color" id="f-accent-picker" aria-label="Pick accent color">
+          <input type="text" id="f-accent" placeholder="#1d4e89" spellcheck="false" style="max-width:160px;">
+        </span>
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer;font-weight:600;font-size:13px;">Advanced — every color</summary>
+          <div class="row-2" style="margin-top:12px;">
+            <div>
+              <label for="f-ink">Text</label>
+              <span class="swatch-row"><input type="color" id="f-ink-picker" aria-label="Pick text color"><input type="text" id="f-ink" spellcheck="false"></span>
+            </div>
+            <div>
+              <label for="f-muted">Secondary text</label>
+              <span class="swatch-row"><input type="color" id="f-muted-picker" aria-label="Pick secondary text color"><input type="text" id="f-muted" spellcheck="false"></span>
+            </div>
+            <div>
+              <label for="f-paper">Page background</label>
+              <span class="swatch-row"><input type="color" id="f-paper-picker" aria-label="Pick page background"><input type="text" id="f-paper" spellcheck="false"></span>
+            </div>
+            <div>
+              <label for="f-cream">Panel background</label>
+              <span class="swatch-row"><input type="color" id="f-cream-picker" aria-label="Pick panel background"><input type="text" id="f-cream" spellcheck="false"></span>
+            </div>
+            <div>
+              <label for="f-rule">Hairlines</label>
+              <span class="swatch-row"><input type="color" id="f-rule-picker" aria-label="Pick hairline color"><input type="text" id="f-rule" spellcheck="false"></span>
+            </div>
+          </div>
+          <span class="field-note">Leave a field empty to use the palette default. Your flourish always keeps its own colors.</span>
+        </details>
+      </section>
+
+      <!-- ── Typography ────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Typography</h3>
+        <p class="bp-hint">Pick a font pairing for headlines and body text. Every option is self-hosted or built into the device — no external fonts are loaded. (The "NYT-style" option is an editorial look built from free fonts, not the proprietary New York Times typefaces.)</p>
+        <div class="font-pairs" id="font-pairings"></div>
+
+        <label style="margin-top:18px;">Newspaper name</label>
+        <p class="field-note" style="margin-top:0;">The nameplate at the top of every page. Keep it matching the headlines, or give it its own font (e.g. a classic "Old English" nameplate).</p>
+        <div class="font-pairs" id="name-fonts"></div>
+      </section>
+
+      <!-- ── Favicon ───────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Tab icon</h3>
+        <p class="bp-hint">
+          The small badge in the browser tab. Letters on a colored square by default —
+          or upload your own image, a crest or a logo. SVG stays sharpest at 16 pixels;
+          PNG, JPG and WEBP also work.
+        </p>
+
+        <div class="fav-preview">
+          <img id="fav-preview-img" alt="" width="48" height="48">
+          <div class="fav-preview-note">
+            <span id="fav-preview-label"></span>
+            <span class="field-note">Browsers draw this at about 16 pixels. Anything fiddly disappears at that size.</span>
+          </div>
+        </div>
+
+        <label>Upload an icon
+          <input type="file" id="f-fav-file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/avif">
+          <span class="field-note">Square works best. Keep it under 100 KB if you can — it's stored in your browser until you download the config.</span>
+        </label>
+        <div class="fav-actions" id="fav-actions" hidden>
+          <button class="btn-ghost" type="button" id="fav-remove">Remove the image, go back to letters</button>
+        </div>
+
+        <div id="fav-letters">
+          <div class="row-2">
+            <label>Letters
+              <input type="text" id="f-fav-initials" maxlength="2" placeholder="RR">
+              <span class="field-note">One or two. Left blank, the paper's initials are used.</span>
+            </label>
+            <div>
+              <label for="f-fav-bg">Background</label>
+              <span class="swatch-row">
+                <input type="color" id="f-fav-bg-picker" aria-label="Pick tab icon background">
+                <input type="text" id="f-fav-bg" placeholder="#1d4e89" spellcheck="false">
+              </span>
+            </div>
+          </div>
+          <div style="margin-top:8px;max-width:calc(50% - 5px);">
+            <label for="f-fav-fg">Letters color</label>
+            <span class="swatch-row">
+              <input type="color" id="f-fav-fg-picker" aria-label="Pick tab icon letters color">
+              <input type="text" id="f-fav-fg" placeholder="#ffffff" spellcheck="false">
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Footer ────────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Footer contacts</h3>
+        <p class="bp-hint">Shown at the bottom of every page.</p>
+        <div id="contacts-list"></div>
+        <button class="btn-ghost" type="button" id="add-contact">+ Add contact</button>
+        <label style="margin-top:16px;">Footer note
+          <input type="text" id="f-footernote" placeholder="Student Publication">
+          <span class="field-note">A short line after the school name (e.g. "Student Publication").</span>
+        </label>
+      </section>
+
+      <!-- ── Newsletter ────────────────────────────────────────────────── -->
+      <section class="bp">
+        <h3>Newsletter signups</h3>
+        <p class="bp-hint">
+          The <b>Subscribe</b> button in the bar at the top of every page. It collects
+          an email address into a Google Sheet you own. Email only — no phone numbers.
+        </p>
+
+        <details class="sub-guide">
+          <summary>How to make the Sheet that collects the emails (about 10 minutes, once)</summary>
+          <div class="sub-guide-body">
+            <p style="margin-top:0;">
+              This site has no server, so it can't write to a spreadsheet by itself. A
+              small Google Apps Script sits in the middle: the page sends the signup to
+              the script, and the script adds a row to your Sheet.
+            </p>
+
+            <div class="sub-guide-warn">
+              <b>Do this from the paper's Google account, not your own.</b> When an editor
+              graduates, a personally-owned Sheet leaves with them and next year's staff
+              inherits a dead link. And check with your adviser first — this collects
+              contact details from students, and your school probably has rules about that.
+            </div>
+
+            <h4>1. Make the Sheet</h4>
+            <ol>
+              <li>Go to <b>sheets.new</b> to create a spreadsheet.</li>
+              <li>Name it something like <i>The Paper — Newsletter</i>.</li>
+              <li>Don't add tabs or headers. The script makes a <b>Subscribers</b> tab,
+                  with headers, on the first signup.</li>
+            </ol>
+
+            <h4>2. Add the script</h4>
+            <ol>
+              <li>In the Sheet, go to <b>Extensions → Apps Script</b>.</li>
+              <li>Delete whatever is already in the editor.</li>
+              <li>Paste in the whole of <code>setup/google-sheet-endpoint.gs</code>,
+                  which ships with the site files.</li>
+              <li>Click the <b>Save</b> icon.</li>
+            </ol>
+
+            <h4>3. Publish it</h4>
+            <ol>
+              <li>Click <b>Deploy → New deployment</b>.</li>
+              <li>Click the gear next to "Select type" and choose <b>Web app</b>.</li>
+              <li>Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>.</li>
+              <li>Click <b>Deploy</b>, and authorize when Google asks. It will warn that
+                  the app "isn't verified" — expected for a script you wrote yourself.
+                  Click <b>Advanced → Go to (your project)</b> and allow it.</li>
+              <li>Copy the <b>Web app URL</b>. It looks like
+                  <code>https://script.google.com/macros/s/AKfycb…/exec</code>.</li>
+            </ol>
+
+            <div class="sub-guide-note">
+              <b>"Who has access: Anyone" is required.</b> Readers aren't signed into your
+              Google account, so the script has to accept anonymous requests. That does
+              make the URL public — it ships in the page source, and there's no way around
+              that without a real server. The script itself is the gatekeeper: it validates
+              every field, caps every length, and drops anything that trips the honeypot.
+            </div>
+
+            <h4>4. Paste it in below</h4>
+            <ol>
+              <li>Put the Web app URL in <b>Google Apps Script web-app URL</b>, and add a
+                  <b>fallback email</b>.</li>
+              <li>Paste your Sheet's address into <b>Subscriber Sheet</b> so you can get
+                  back to the list in one click.</li>
+              <li>Click <b>Save design</b>, then <b>Send a test signup</b> to check it.</li>
+              <li>Click <b>Download config</b> and send the file to whoever manages the
+                  site. <b>Nothing reaches readers until that file is deployed.</b></li>
+            </ol>
+
+            <h4>5. Share the Sheet</h4>
+            <p><b>Share →</b> add the editor-in-chief, with <b>Editor</b> access so they
+               can work the list. Update that sharing each year.</p>
+
+            <h4>If signups stop arriving</h4>
+            <ol>
+              <li><b>All at once, right after launch:</b> the school site's
+                  Content-Security-Policy may be blocking <code>script.google.com</code>.
+                  Check the browser console for a CSP error.</li>
+              <li><b>"Signups aren't set up yet":</b> the URL is missing or malformed. It
+                  starts with <code>https://script.google.com/macros/s/</code> and ends in
+                  <code>/exec</code>.</li>
+              <li><b>You edited the script:</b> editing doesn't change what's live. Go to
+                  <b>Deploy → Manage deployments →</b> pencil <b>→ Version: New version →
+                  Deploy</b>. The URL stays the same.</li>
+              <li><b>Someone is filling it with junk:</b> <b>Deploy → Manage deployments →
+                  Archive</b> kills the endpoint instantly. Then deploy a new one and paste
+                  the new URL here.</li>
+            </ol>
+
+            <p style="margin-bottom:0;">
+              The full version of this, including what readers should be told about the
+              list, is in <code>setup/README.md</code>.
+            </p>
+          </div>
+        </details>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="f-sub-enabled">
+          <label for="f-sub-enabled">Show the Subscribe button</label>
+        </div>
+        <p class="field-note" style="margin: 0 0 16px;">
+          Turn this off if the paper isn't collecting addresses. The button is removed
+          from the page, not just hidden.
+        </p>
+
+        <label>Google Apps Script web-app URL
+          <input type="text" id="f-sub-endpoint" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+          <span class="field-note">Where signups are sent. It ends in <code>/exec</code>.</span>
+        </label>
+        <div class="row-2">
+          <label>Fallback email
+            <input type="email" id="f-sub-fallback" placeholder="editor@yourschool.org">
+            <span class="field-note">Offered to a reader if a signup ever fails to send, so their address isn't lost.</span>
+          </label>
+          <label>Subscriber Sheet
+            <input type="text" id="f-sub-sheet" placeholder="https://docs.google.com/spreadsheets/d/...">
+            <span class="field-note">Your copy of the list. Editors only — this is never shown to readers.</span>
+          </label>
+        </div>
+
+        <div class="sub-actions">
+          <a class="btn-ghost" id="sub-open-sheet" target="_blank" rel="noopener" hidden>Open the subscriber Sheet</a>
+          <button class="btn-ghost" type="button" id="sub-test">Send a test signup</button>
+        </div>
+        <p class="field-note" style="margin-top:8px;">
+          A test adds a real row to the <b>Subscribers</b> tab, using the fallback
+          address above. Delete the row afterwards if you like.
+        </p>
+
+        <div class="sub-status" id="sub-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="save-bar">
+        <div>
+          <button class="btn-primary" type="button" id="save-all">Save design</button>
+          <button class="btn-ghost" type="button" id="download-config" style="margin-left:6px;">Download config</button>
+          <button class="btn-danger" type="button" id="reset-all" style="margin-left:6px;">Reset everything</button>
+        </div>
+        <span class="save-msg" id="save-msg" role="status" aria-live="polite"></span>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer></footer>
+
+<script src="submissions.js"></script>
+<script src="auth.js"></script>
+<script src="sync.js"></script>
+<script>
+(function () {
+  const view = document.getElementById("editor-view");
+  const noAccess = document.getElementById("no-access");
+  const welcome = document.getElementById("welcome");
+  const msg = document.getElementById("save-msg");
+
+  // "Reset" has to restore what config.js ships, not a file named here. This
+  // was hardcoded to the template's own default art, so a school that swapped
+  // in its own crest got the template's back the first time it reset.
+  const SHIPPED_ORNAMENT = (window.WL_CONFIG || {}).ornament;
+  const DEFAULT_ORNAMENT = Object.assign(
+    { file: "", width: 72, mirror: true, opacity: 0.55 },
+    typeof SHIPPED_ORNAMENT === "string" ? { file: SHIPPED_ORNAMENT } : SHIPPED_ORNAMENT
+  );
+  const MAX_UPLOAD = 2 * 1024 * 1024;
+
+  function gate() {
+    const user = WLAuth.currentUser();
+    if (!user || !WLAuth.isEditor()) {
+      view.style.display = "none"; noAccess.style.display = "block"; welcome.textContent = "";
+      return false;
+    }
+    noAccess.style.display = "none"; view.style.display = "block";
+    welcome.textContent = `Signed in as ${user}`;
+    return true;
+  }
+
+  function say(text, kind) {
+    msg.textContent = text;
+    msg.className = "save-msg" + (kind ? " " + kind : "");
+  }
+
+  // ── Form state ──────────────────────────────────────────────────────────
+  //  Held here so the preview can update without saving on every keystroke.
+  let ornament = null;
+  // An uploaded tab icon, or a path a school set in config.js. Empty means the
+  // icon is the drawn letters, and the fields below are what draw it.
+  let faviconImage = "";
+  let dirty = false;   // unsaved edits in this tab
+
+  const el = id => document.getElementById(id);
+
+  function normalizeOrnament(o) {
+    if (!o) return Object.assign({}, DEFAULT_ORNAMENT);
+    if (typeof o === "string") return Object.assign({}, DEFAULT_ORNAMENT, { file: o });
+    return {
+      file: typeof o.file === "string" ? o.file : "",
+      width: Number(o.width) > 0 ? Number(o.width) : 72,
+      mirror: o.mirror !== false,
+      opacity: Number(o.opacity) >= 0 ? Number(o.opacity) : 0.55,
+    };
+  }
+
+  function renderOrnamentPreview() {
+    const box = el("orn-preview");
+    box.innerHTML = "";
+    if (!ornament.file) {
+      box.innerHTML = '<span class="orn-empty">No flourish — the masthead shows just your paper\'s name.</span>';
+      return;
+    }
+    const isImage = /^data:image\//i.test(ornament.file) || /\.(svg|png|jpe?g|webp|avif)$/i.test(ornament.file);
+    ["left", "right"].forEach(side => {
+      const slot = document.createElement("div");
+      slot.className = "slot" + (side === "right" && ornament.mirror ? " mirrored" : "");
+      slot.style.opacity = String(ornament.opacity);
+      if (isImage) {
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = ornament.file;
+        img.style.width = ornament.width + "px";
+        img.onerror = () => { slot.innerHTML = '<span class="orn-empty">Could not load that file.</span>'; };
+        slot.appendChild(img);
+      } else {
+        const span = document.createElement("span");
+        span.textContent = ornament.file;
+        slot.appendChild(span);
+      }
+      box.appendChild(slot);
+    });
+  }
+
+  function renderContacts(contacts) {
+    const list = el("contacts-list");
+    list.innerHTML = "";
+    (contacts || []).forEach((c, i) => {
+      const row = document.createElement("div");
+      row.className = "contact-row";
+      row.innerHTML =
+        '<input type="text" placeholder="Editor-in-Chief">' +
+        '<input type="email" placeholder="eic@school.org">' +
+        '<button class="btn-ghost" type="button">Remove</button>';
+      row.children[0].value = c.title || "";
+      row.children[1].value = c.email || "";
+      // Name each control by its row, so a screen reader doesn't hear the same
+      // "Role / Email / Remove" three times over with no way to tell them apart.
+      const who = c.title || `contact ${i + 1}`;
+      row.children[0].setAttribute("aria-label", `Role for ${who}`);
+      row.children[1].setAttribute("aria-label", `Email for ${who}`);
+      row.children[2].setAttribute("aria-label", `Remove ${who}`);
+      row.children[2].addEventListener("click", () => { row.remove(); });
+      list.appendChild(row);
+    });
+  }
+
+  function readContacts() {
+    return [...document.querySelectorAll("#contacts-list .contact-row")]
+      .map(r => ({ title: r.children[0].value.trim(), email: r.children[1].value.trim() }))
+      .filter(c => c.title || c.email);
+  }
+
+  // Load the live merged config into the form.
+  // Font pairings — headline / body. All are self-hosted or built into the
+  // device, so none adds an external request. The first is the built-in default.
+  var FONT_PAIRINGS = [
+    { name: "Old Standard", display: '"Old Standard TT", Georgia, "Times New Roman", serif', serif: 'Georgia, "Times New Roman", serif', sans: '"Helvetica Neue", Arial, sans-serif' },
+    { name: "Georgia", display: 'Georgia, "Times New Roman", serif', serif: 'Georgia, "Times New Roman", serif', sans: '"Helvetica Neue", Arial, sans-serif' },
+    { name: "Palatino", display: '"Palatino Linotype", Palatino, Georgia, serif', serif: '"Palatino Linotype", Palatino, Georgia, serif', sans: '"Helvetica Neue", Arial, sans-serif' },
+    { name: "Times", display: '"Times New Roman", Times, serif', serif: '"Times New Roman", Times, serif', sans: '"Helvetica Neue", Arial, sans-serif' },
+    { name: "Sans heads", display: '"Helvetica Neue", Arial, sans-serif', serif: 'Georgia, "Times New Roman", serif', sans: '"Helvetica Neue", Arial, sans-serif' },
+    // Editorial "NYT-style" look — built entirely from free OFL fonts (Playfair
+    // for headlines, Lora for body, Libre Franklin — a Franklin Gothic revival —
+    // for the sans). NOT the proprietary New York Times typefaces.
+    { name: "NYT-style", display: '"Playfair Display", Georgia, serif', serif: 'Lora, Georgia, "Times New Roman", serif', sans: '"Libre Franklin", "Helvetica Neue", Arial, sans-serif' },
+    { name: "Lora", display: 'Lora, Georgia, serif', serif: 'Lora, Georgia, serif', sans: '"Libre Franklin", "Helvetica Neue", Arial, sans-serif' },
+  ];
+  var fontSel = null;   // null = keep the stylesheet default (the first pairing)
+  function fontsMatch(a, b) {
+    return !!a && a.display === b.display && a.serif === b.serif && a.sans === b.sans;
+  }
+  function selectFont(p) {
+    // Choosing the built-in default clears the override rather than storing it.
+    fontSel = (p.name === FONT_PAIRINGS[0].name) ? null : { display: p.display, serif: p.serif, sans: p.sans };
+    dirty = true;
+    renderFontPicker();
+  }
+  function renderFontPicker() {
+    var box = el("font-pairings");
+    if (!box) return;
+    box.innerHTML = "";
+    FONT_PAIRINGS.forEach(function (p) {
+      var active = fontSel ? fontsMatch(fontSel, p) : (p.name === FONT_PAIRINGS[0].name);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "font-pair" + (active ? " active" : "");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      var nm = document.createElement("span");
+      nm.className = "fp-name";
+      nm.style.fontFamily = p.display;     // set via DOM to avoid quotes in an attribute
+      nm.textContent = "Aa Headline";
+      var lb = document.createElement("span");
+      lb.className = "fp-label";
+      lb.textContent = p.name;
+      b.appendChild(nm);
+      b.appendChild(lb);
+      b.addEventListener("click", function () { selectFont(p); });
+      box.appendChild(b);
+    });
+  }
+
+  // The masthead nameplate can use its own font, separate from the headlines —
+  // e.g. a blackletter "Old English" nameplate over a modern headline face.
+  var NAME_FONTS = [
+    { name: "Match headlines", value: null },
+    { name: "Playfair", value: '"Playfair Display", Georgia, serif' },
+    { name: "Old Standard", value: '"Old Standard TT", Georgia, "Times New Roman", serif' },
+    { name: "Old English", value: '"UnifrakturMaguntia", "Old English Text MT", Georgia, serif' },
+  ];
+  var nameSel = null;   // null = the nameplate follows the headline font
+  function selectName(v) { nameSel = v || null; dirty = true; renderNamePicker(); }
+  function renderNamePicker() {
+    var box = el("name-fonts");
+    if (!box) return;
+    box.innerHTML = "";
+    var sample = (el("f-name") && el("f-name").value.trim()) || "The Times";
+    NAME_FONTS.forEach(function (nf) {
+      var active = (nf.value || null) === (nameSel || null);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "font-pair name-pair" + (active ? " active" : "");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      var nm = document.createElement("span");
+      nm.className = "fp-name";
+      nm.style.fontFamily = nf.value || "var(--font-display)";
+      nm.textContent = sample;
+      var lb = document.createElement("span");
+      lb.className = "fp-label";
+      lb.textContent = nf.name;
+      b.appendChild(nm);
+      b.appendChild(lb);
+      b.addEventListener("click", function () { selectName(nf.value); });
+      box.appendChild(b);
+    });
+  }
+
+  function loadForm() {
+    const cfg = WLBrand.get();
+    el("f-name").value = cfg.name || "";
+    el("f-school").value = cfg.school || "";
+    el("f-tagline").value = cfg.tagline || "";
+
+    const accent = (cfg.colors && cfg.colors.accent) || "#2e7d32";
+    el("f-accent").value = accent;
+    syncPicker("f-accent-picker", accent);
+
+    // A string favicon is an image — an upload, or a path config.js set. The
+    // letter fields keep their defaults underneath, so Remove has something to
+    // fall back to rather than a blank square.
+    faviconImage = typeof cfg.favicon === "string" ? cfg.favicon : "";
+    el("f-fav-file").value = "";
+
+    const fav = (cfg.favicon && typeof cfg.favicon === "object") ? cfg.favicon : {};
+    el("f-fav-initials").value = fav.initials || "";
+    const favBg = fav.bg || accent;
+    el("f-fav-bg").value = favBg;
+    syncPicker("f-fav-bg-picker", favBg);
+
+    ornament = normalizeOrnament(cfg.ornament);
+    el("f-orn-width").value = ornament.width;
+    el("f-orn-opacity").value = Math.round(ornament.opacity * 100);
+    el("f-orn-mirror").checked = ornament.mirror;
+    renderOrnamentPreview();
+
+    renderContacts(cfg.contacts);
+
+
+    el("f-splash").value = cfg.splashMark || "";
+    el("f-hometeam").value = cfg.homeTeam || "";
+    el("f-footernote").value = cfg.footerNote || "";
+
+    const favFg = fav.fg || "#ffffff";
+    el("f-fav-fg").value = favFg;
+    syncPicker("f-fav-fg-picker", favFg);
+
+    const cols = cfg.colors || {};
+    ["ink", "muted", "rule", "paper", "cream"].forEach(function (k) {
+      const v = cols[k] || "";
+      el("f-" + k).value = v;
+      if (v) syncPicker("f-" + k + "-picker", v);
+    });
+
+    const ff = (cfg.fonts && typeof cfg.fonts === "object") ? cfg.fonts : {};
+    fontSel = (ff.display || ff.serif || ff.sans) ? { display: ff.display, serif: ff.serif, sans: ff.sans } : null;
+    nameSel = ff.name || null;
+    renderFontPicker();
+    renderNamePicker();
+
+    const sub = (cfg.submissions && typeof cfg.submissions === "object") ? cfg.submissions : {};
+    el("f-sub-enabled").checked = sub.enabled !== false;
+    el("f-sub-endpoint").value = sub.endpoint || "";
+    el("f-sub-fallback").value = sub.fallbackEmail || "";
+    el("f-sub-sheet").value = sub.sheetUrl || "";
+    renderSheetLink();
+    renderSubStatus();
+    renderFaviconPreview();   // last: it reads the letter colors set above
+
+    dirty = false;
+  }
+
+  // Any edit anywhere in the form counts — used to avoid silently discarding
+  // (or silently clobbering) work when another tab saves.
+  document.getElementById("editor-view").addEventListener("input", () => { dirty = true; });
+  document.getElementById("editor-view").addEventListener("change", () => { dirty = true; });
+  window.addEventListener("beforeunload", (e) => {
+    if (!dirty) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
+  // Another Design tab saved. Only reload the form if this tab has nothing to
+  // lose; otherwise warn rather than silently overwrite either side.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== "wl_brand") return;
+    if (dirty) {
+      say("The design was just changed in another tab. Saving here will overwrite it — or reload this page to see those changes.", "err");
+      return;
+    }
+    loadForm();
+    say("The design was changed in another tab. This page is now showing it.", "");
+  });
+
+  // <input type="color"> only accepts #rrggbb — never feed it a stray value.
+  function syncPicker(pickerId, value) {
+    if (/^#[0-9a-f]{6}$/i.test(value)) el(pickerId).value = value;
+  }
+
+  function bindColorPair(textId, pickerId) {
+    el(pickerId).addEventListener("input", () => { el(textId).value = el(pickerId).value; });
+    el(textId).addEventListener("input", () => syncPicker(pickerId, el(textId).value.trim()));
+  }
+  bindColorPair("f-accent", "f-accent-picker");
+  bindColorPair("f-fav-bg", "f-fav-bg-picker");
+  bindColorPair("f-fav-fg", "f-fav-fg-picker");
+  ["ink", "muted", "rule", "paper", "cream"].forEach(function (k) {
+    bindColorPair("f-" + k, "f-" + k + "-picker");
+  });
+
+  // Ready-made palettes — one click fills every colour field (accent + advanced).
+  var PRESETS = [
+    { name: "Forest Green", colors: { ink: "#121212", muted: "#666666", rule: "#e2e2e2", paper: "#ffffff", cream: "#f7f5ef", accent: "#2e7d32" } },
+    { name: "Classic Ink",   colors: { ink: "#1a1a1a", muted: "#6b6b6b", rule: "#e0ddd6", paper: "#faf8f3", cream: "#f0ece2", accent: "#8a1c1c" } },
+    { name: "Midnight Navy", colors: { ink: "#14181f", muted: "#5b6470", rule: "#dfe3e8", paper: "#ffffff", cream: "#eef1f5", accent: "#1d4e89" } },
+    { name: "Sage Slate",    colors: { ink: "#1b1e23", muted: "#697079", rule: "#e3e5e8", paper: "#fbfbfa", cream: "#eef0f2", accent: "#3a6b52" } },
+  ];
+  function applyPreset(p) {
+    Object.keys(p.colors).forEach(function (k) {
+      el("f-" + k).value = p.colors[k];
+      syncPicker("f-" + k + "-picker", p.colors[k]);
+    });
+    dirty = true;
+  }
+  function renderPresets() {
+    var box = el("theme-presets");
+    if (!box) return;
+    box.innerHTML = "";
+    PRESETS.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset-swatch";
+      b.setAttribute("aria-label", "Use the " + p.name + " palette");
+      b.innerHTML = '<span class="preset-dots">' +
+        ["paper", "cream", "accent", "ink"].map(function (k) {
+          return '<span style="background:' + p.colors[k] + '"></span>';
+        }).join("") +
+        '</span><span class="preset-name">' + p.name + "</span>";
+      b.addEventListener("click", function () { applyPreset(p); });
+      box.appendChild(b);
+    });
+  }
+  renderPresets();
+  renderFontPicker();
+  renderNamePicker();
+  // Keep the name-font previews showing the real paper name as it's typed.
+  el("f-name").addEventListener("input", renderNamePicker);
+
+  // ── Tab icon ────────────────────────────────────────────────────────────
+  //  The favicon is either an image (an upload, or a path from config.js) or
+  //  letters drawn on a square. One value carries both: a string is an image,
+  //  an object is letters — which is what brand.js already reads.
+  function faviconValue() {
+    return faviconImage || {
+      initials: el("f-fav-initials").value.trim().toUpperCase(),
+      bg: el("f-fav-bg").value.trim() || undefined,
+      fg: el("f-fav-fg").value.trim() || "#ffffff",
+    };
+  }
+
+  function renderFaviconPreview() {
+    const usingImage = !!faviconImage;
+    el("fav-actions").hidden = !usingImage;
+    el("fav-letters").classList.toggle("is-replaced", usingImage);
+    el("fav-preview-label").textContent = usingImage
+      ? "Your uploaded icon is in use."
+      : "Drawn from the letters below.";
+
+    // Built by brand.js, not by a copy of it — the preview and the real tab
+    // icon cannot drift apart.
+    const colors = { accent: el("f-accent").value.trim() };
+    const href = WLBrandIcon.href(faviconValue(), colors, el("f-name").value.trim());
+    el("fav-preview-img").src = href || "";
+  }
+
+  el("f-fav-file").addEventListener("change", () => {
+    const f = el("f-fav-file").files[0];
+    if (!f) return;
+    if (f.size > MAX_UPLOAD) {
+      if (!confirm("That file is over 2 MB. Browser storage may fill up fast. Continue?")) {
+        el("f-fav-file").value = ""; return;
+      }
+    }
+    // A favicon is drawn at ~16-64px, so 256 is generous. keepAlpha because a
+    // crest with a knocked-out background must not gain a white square.
+    WLStorage.shrinkImage(f, { maxDim: 256, keepAlpha: true }).then(dataUrl => {
+      faviconImage = dataUrl;
+      renderFaviconPreview();
+      say("Tab icon loaded — click Save design to keep it.", "");
+    }, () => say("Could not read that file.", "err"));
+  });
+
+  el("fav-remove").addEventListener("click", () => {
+    faviconImage = "";
+    el("f-fav-file").value = "";
+    renderFaviconPreview();
+    say("Back to letters — click Save design to keep it.", "");
+  });
+
+  // The drawn icon follows the letters, their colors, the accent it falls back
+  // to, and the paper name it takes initials from.
+  ["f-fav-initials", "f-fav-bg", "f-fav-fg", "f-accent", "f-name"].forEach(id => {
+    el(id).addEventListener("input", renderFaviconPreview);
+  });
+
+  // ── Flourish controls ───────────────────────────────────────────────────
+  el("f-orn-file").addEventListener("change", () => {
+    const f = el("f-orn-file").files[0];
+    if (!f) return;
+    if (f.size > MAX_UPLOAD) {
+      if (!confirm("That file is over 2 MB. Browser storage may fill up fast. Continue?")) {
+        el("f-orn-file").value = ""; return;
+      }
+    }
+    // The flourish renders at ~72px beside the masthead, so 512 is plenty at
+    // 2x. keepAlpha because the artwork sits on the page background — a white
+    // box behind a leaf would be obvious.
+    WLStorage.shrinkImage(f, { maxDim: 512, keepAlpha: true }).then(dataUrl => {
+      ornament.file = dataUrl;
+      renderOrnamentPreview();
+      say("Artwork loaded — click Save design to keep it.", "");
+    }, () => say("Could not read that file.", "err"));
+  });
+
+  el("f-orn-width").addEventListener("input", () => {
+    const v = Number(el("f-orn-width").value);
+    if (v > 0) { ornament.width = v; renderOrnamentPreview(); }
+  });
+  el("f-orn-opacity").addEventListener("input", () => {
+    const v = Number(el("f-orn-opacity").value);
+    if (v >= 0 && v <= 100) { ornament.opacity = v / 100; renderOrnamentPreview(); }
+  });
+  el("f-orn-mirror").addEventListener("change", () => {
+    ornament.mirror = el("f-orn-mirror").checked;
+    renderOrnamentPreview();
+  });
+  el("orn-remove").addEventListener("click", () => {
+    ornament.file = "";
+    el("f-orn-file").value = "";
+    renderOrnamentPreview();
+    say("Flourish removed — click Save design to keep it.", "");
+  });
+  el("orn-revert").addEventListener("click", () => {
+    ornament = Object.assign({}, DEFAULT_ORNAMENT);
+    el("f-orn-file").value = "";
+    el("f-orn-width").value = ornament.width;
+    el("f-orn-opacity").value = Math.round(ornament.opacity * 100);
+    el("f-orn-mirror").checked = ornament.mirror;
+    renderOrnamentPreview();
+    say("Back to the shipped flourish — click Save design to keep it.", "");
+  });
+
+  el("add-contact").addEventListener("click", () => {
+    renderContacts(readContacts().concat([{ title: "", email: "" }]));
+  });
+
+  // ── Newsletter ──────────────────────────────────────────────────────────
+  //  What READERS get is decided by the deployed config.js, never by this
+  //  browser's Design overrides — submissions.js reads the endpoint from
+  //  WL_CONFIG directly and deliberately, because where the paper's mail goes
+  //  has to be the same for everyone. So the status line is computed from
+  //  config.js, and the panel says so out loud whenever the form has drifted
+  //  from it. An editor must never be able to paste a URL here, be told it is
+  //  set up, and leave every reader with nothing.
+  // The switch and the Sheet details reach readers by different routes, so the
+  // panel has to answer "what do readers have" separately for each.
+  //
+  //  · The Sheet details (endpoint, fallback, Sheet URL) come from config.js
+  //    and only from config.js — see submissions.js. Where the paper's mail
+  //    goes must be identical for every reader, so it is never taken from an
+  //    editor's browser. Changing them needs a deployed config.js.
+  //
+  //  · The switch is presentation, and it lives in wl_brand, which travels with
+  //    everything else the paper publishes. So what readers have is whatever the
+  //    deployed published-content.js says — falling back to config.js when the
+  //    paper has never published, or published before this switch existed.
+  function shippedEnabled() {
+    const raw = window.WL_PUBLISHED && WL_PUBLISHED.data && WL_PUBLISHED.data.wl_brand;
+    if (raw) {
+      try {
+        const b = typeof raw === "string" ? JSON.parse(raw) : raw;
+        const v = b && b.submissions && b.submissions.enabled;
+        if (v !== undefined) return v !== false;
+      } catch (e) {
+        // Unreadable published data must not be reported as an answer. Fall
+        // through to config.js rather than guess at what readers can see.
+      }
+    }
+    const s = (window.WL_CONFIG && window.WL_CONFIG.submissions) || {};
+    return s.enabled !== false;               // unset means on
+  }
+
+  function shippedSubmissions() {
+    const s = (window.WL_CONFIG && window.WL_CONFIG.submissions) || {};
+    return {
+      enabled: shippedEnabled(),
+      endpoint: String(s.endpoint || "").trim(),
+      fallbackEmail: String(s.fallbackEmail || "").trim(),
+      sheetUrl: String(s.sheetUrl || "").trim(),
+    };
+  }
+
+  function formSubmissions() {
+    return {
+      enabled: el("f-sub-enabled").checked,
+      endpoint: el("f-sub-endpoint").value.trim(),
+      fallbackEmail: el("f-sub-fallback").value.trim(),
+      sheetUrl: el("f-sub-sheet").value.trim(),
+    };
+  }
+
+  function renderSheetLink() {
+    const link = el("sub-open-sheet");
+    const url = el("f-sub-sheet").value.trim();
+    // Only ever hand the browser an https link an editor typed — a javascript:
+    // or data: URL in this box would run on click.
+    if (/^https:\/\//i.test(url)) { link.href = url; link.hidden = false; }
+    else { link.removeAttribute("href"); link.hidden = true; }
+  }
+
+  function readersGet(live) {
+    if (!live.enabled) return "there is no Subscribe button on the site.";
+    if (!WLSubmit.isUsable(live.endpoint)) {
+      return "the Subscribe button is there, but signups aren't set up — readers are told so and offered email instead.";
+    }
+    return "signups are going to your Sheet.";
+  }
+
+  function statusLine(cls, boldText, rest) {
+    const p = document.createElement("p");
+    if (cls) p.className = cls;
+    if (boldText) {
+      const b = document.createElement("b");
+      b.textContent = boldText;
+      p.appendChild(b);
+    }
+    p.appendChild(document.createTextNode(rest));
+    return p;
+  }
+
+  // msg is the outcome of a test send, shown under the status until the next render.
+  function renderSubStatus(msg) {
+    const box = el("sub-status");
+    const live = shippedSubmissions();
+    box.innerHTML = "";
+    box.appendChild(statusLine("", "Readers right now: ", readersGet(live)));
+
+    const now = formSubmissions();
+
+    // The switch publishes itself. Telling an editor to go and find a developer
+    // for a change that has already happened is as wrong as the reverse.
+    if (now.enabled !== live.enabled) {
+      const shared = window.WLSync && WLSync.isConfigured();
+      box.appendChild(statusLine("sub-pending", "",
+        shared
+          ? "The Subscribe button is switched " + (now.enabled ? "on" : "off") +
+            " here, and reaches readers on its own within a couple of minutes."
+          : "The Subscribe button is switched " + (now.enabled ? "on" : "off") +
+            " here. It reaches readers with the next Download to publish, on the Content tab."));
+    }
+
+    // The Sheet details are a different matter and genuinely do need a deploy.
+    const sheetChanged = now.endpoint !== live.endpoint ||
+      now.fallbackEmail !== live.fallbackEmail || now.sheetUrl !== live.sheetUrl;
+    if (sheetChanged) {
+      box.appendChild(statusLine("sub-drift", "",
+        "The Sheet details above aren't live yet. Click Download config below and send the " +
+        "file to whoever manages your site — until then, readers get what's described above."));
+    }
+    if (msg) box.appendChild(statusLine("sub-msg " + msg.tone, "", msg.text));
+  }
+
+  el("sub-test").addEventListener("click", async () => {
+    const now = formSubmissions();
+    if (!WLSubmit.isUsable(now.endpoint)) {
+      renderSubStatus({ tone: "err", text: "Paste your web-app URL first — it starts with https:// and ends in /exec." });
+      return;
+    }
+    const to = now.fallbackEmail || WLSubmit.contactEmail();
+    if (!to) {
+      renderSubStatus({ tone: "err", text: "Add a fallback email first — the test needs an address to send." });
+      return;
+    }
+    const btn = el("sub-test");
+    btn.disabled = true; btn.textContent = "Sending…";
+    // skipCooldown: the 15s limit is anti-abuse for readers, and this is a
+    // deliberate check by an editor. endpoint: test the URL that was typed,
+    // which by definition isn't the one readers are on yet.
+    const res = await WLSubmit.send({ email: to }, { endpoint: now.endpoint, skipCooldown: true });
+    btn.disabled = false; btn.textContent = "Send a test signup";
+
+    // Same rule as the reader-facing form: never report a success we didn't get.
+    renderSubStatus(res.ok
+      ? { tone: "ok", text: `Sent. A row for ${to} should appear in the Subscribers tab within a few seconds.` }
+      : { tone: "err", text: `That didn't go through (${res.reason}). Check the URL, and that the web app is deployed with access set to "Anyone".` });
+  });
+
+  ["f-sub-enabled", "f-sub-endpoint", "f-sub-fallback", "f-sub-sheet"].forEach(id => {
+    el(id).addEventListener("input", () => { renderSheetLink(); renderSubStatus(); });
+    el(id).addEventListener("change", () => { renderSheetLink(); renderSubStatus(); });
+  });
+
+  // ── Save ────────────────────────────────────────────────────────────────
+  function validate() {
+    const accent = el("f-accent").value.trim();
+    if (accent && !/^#[0-9a-f]{3,8}$/i.test(accent)) return "That accent color isn't a valid hex code (like #1d4e89).";
+    const favBg = el("f-fav-bg").value.trim();
+    if (favBg && !/^#[0-9a-f]{3,8}$/i.test(favBg)) return "That tab icon color isn't a valid hex code (like #1d4e89).";
+    const bad = readContacts().find(c => c.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email));
+    if (bad) return `"${bad.email}" doesn't look like an email address.`;
+
+    const sub = formSubmissions();
+    if (sub.endpoint && !WLSubmit.isUsable(sub.endpoint)) {
+      return "That signup URL can't be used — it has to start with https:// (readers' addresses travel over it).";
+    }
+    if (sub.fallbackEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sub.fallbackEmail)) {
+      return `"${sub.fallbackEmail}" doesn't look like an email address.`;
+    }
+    if (sub.sheetUrl && !/^https:\/\//i.test(sub.sheetUrl)) {
+      return "The subscriber Sheet link has to start with https://.";
+    }
+    return null;
+  }
+
+  // An empty field means "use the config.js default", never "store a blank" —
+  // otherwise emptying a box would strand a value the form can't undo.
+  function formPatch() {
+    const col = (id) => el(id).value.trim() || undefined;
+    return {
+      name: el("f-name").value.trim() || undefined,
+      school: el("f-school").value.trim() || undefined,
+      tagline: el("f-tagline").value.trim() || undefined,
+      splashMark: el("f-splash").value.trim() || undefined,
+      homeTeam: el("f-hometeam").value.trim() || undefined,
+      footerNote: el("f-footernote").value.trim() || undefined,
+      colors: {
+        accent: col("f-accent"), ink: col("f-ink"), muted: col("f-muted"),
+        rule: col("f-rule"), paper: col("f-paper"), cream: col("f-cream"),
+      },
+      fonts: (function () {
+        const f = fontSel ? { display: fontSel.display, serif: fontSel.serif, sans: fontSel.sans } : {};
+        if (nameSel) f.name = nameSel;
+        return Object.keys(f).length ? f : undefined;
+      })(),
+      ornament: Object.assign({}, ornament),
+      favicon: faviconValue(),
+      contacts: readContacts(),
+      // Storing a copy identical to config.js would be a redundant override
+      // that outlives a later change to the shipped file. Clear it instead.
+      submissions: (function () {
+        const s = formSubmissions();
+        return JSON.stringify(s) === JSON.stringify(shippedSubmissions()) ? undefined : s;
+      })(),
+    };
+  }
+
+  // Returns true when the design is safely in storage.
+  function commit() {
+    const err = validate();
+    if (err) { say(err, "err"); return false; }
+    const res = WLBrand.save(formPatch());
+    if (res.ok) { dirty = false; return true; }
+    say(res.error === "quota"
+      ? "Your browser is out of storage — the artwork is probably too big. Try an SVG or a smaller image."
+      : "Could not save. Your browser may be blocking storage.", "err");
+    return false;
+  }
+
+  el("save-all").addEventListener("click", () => {
+    if (commit()) { say("Saved. Every page in this browser now uses your design.", "ok"); }
+  });
+
+  el("reset-all").addEventListener("click", () => {
+    if (!confirm("Put everything back to the original design? Your uploaded artwork will be removed.")) return;
+    WLBrand.reset();
+    loadForm();
+    say("Back to the original design.", "ok");
+  });
+
+  // ── Download ────────────────────────────────────────────────────────────
+  function download(name, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const [head, body] = dataUrl.split(",");
+    const mime = (/^data:([^;]+)/.exec(head) || [])[1] || "application/octet-stream";
+    if (/base64/i.test(head)) {
+      const bin = atob(body);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+    return new Blob([decodeURIComponent(body)], { type: mime });
+  }
+
+  el("download-config").addEventListener("click", () => {
+    // Export reads from storage, so save first — otherwise an editor who
+    // uploads artwork and clicks Download straight away (the two buttons sit
+    // side by side) would ship the PREVIOUS design to every reader while the
+    // page cheerfully reported success.
+    if (!commit()) return;
+    download("config.js", new Blob([WLBrand.exportConfigSource()], { type: "text/javascript" }));
+    const uploads = WLBrand.exportUploads();
+    uploads.forEach(u => download(u.name, dataUrlToBlob(u.dataUrl)));
+    say(uploads.length
+      ? `Saved, and downloaded config.js and ${uploads.map(u => u.name).join(", ")}. ` +
+        `Send them all to whoever manages your site — the images go in media/.`
+      : "Saved, and downloaded config.js. Send it to whoever manages your site.", "ok");
+  });
+
+  document.getElementById("prompt-preview").addEventListener("click", (e) => { e.preventDefault(); WLAuth.enableEditorPreview(); });
+
+  function renderAll() {
+    if (!gate()) return;
+    loadForm();
+  }
+  document.addEventListener("wl-auth-change", renderAll);
+  renderAll();
+})();
+</script>
+</body>
+</html>

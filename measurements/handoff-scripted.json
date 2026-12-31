@@ -1,0 +1,94 @@
+{
+ "commit": "7b247e2",
+ "date": "2026-12-29",
+ "checks": [
+  {
+   "check": "C1 a clean reader sees the inherited story in the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C1 its story page carries the headline in the initial markup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C2 the successor's editor shows the inherited story",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C2 and reports nothing unpublished on first open",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "C3-abrupt the outgoing editor's unexported draft is NOT recoverable (expected loss)",
+   "pass": true,
+   "detail": "1 of 1 unexported drafts lost"
+  },
+  {
+   "check": "C2 story generation succeeds on the successor's publish",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C2 a clean reader sees the successor's story",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C2 and still sees the inherited story",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C2 the new story has its own page with the headline in the markup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C4 the corrected headline reaches a clean reader",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C4 the story page carries the corrected headline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C4 no page still carries the misspelled headline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C5 the last publish can be reverted with one git command",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C5 after the revert a clean reader sees the earlier headline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C5 and the successor's story is still published",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C6 a second clean editor sees both stories",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C6 and nothing unpublished",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "chrome": "159.0.8154.112",
+ "passed": 17,
+ "total": 17
+}

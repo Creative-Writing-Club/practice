@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" data-wl-name="The Wildcat Times" data-wl-school="East High School">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Editor Dashboard — The Wildcat Times</title>
+<meta name="description" content="Manage all site content, organized by section.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css" />
+<script src="storage.js"></script>
+<script src="schedule.js"></script>
+<script src="config.js"></script>
+<script src="brand-store.js"></script>
+<script src="published-content.js"></script>
+<script src="content-bundle.js"></script>
+<script src="brand.js"></script>
+<script src="sections-store.js"></script>
+<script src="story-url.js"></script>
+<script src="nav.js"></script>
+<style>
+  .ed-tabs { display: flex; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  .ed-tabs a { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 600; padding: 10px 16px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+  .ed-tabs a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .c-intro { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 18px; max-width: 640px; }
+  .c-toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+
+  .c-sec { border: 1px solid var(--rule); margin-bottom: 16px; }
+  .c-sec.c-hidden { opacity: 0.6; }
+  .c-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--rule); background: #fafafa; flex-wrap: wrap; }
+  .c-sec-name { font-family: Georgia, serif; font-size: 20px; font-weight: 700; }
+  .c-sec-tag { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-left: 8px; }
+  .c-sec-tag.c-tag-hidden { color: #b8002a; font-weight: 700; }
+  .c-sec-tools { display: flex; gap: 6px; flex-shrink: 0; }
+  .c-sec-tools .btn-ghost, .c-sec-tools .btn-danger { padding: 5px 9px; font-size: 12px; }
+  .c-sec-tools .btn-ghost:disabled { opacity: 0.35; cursor: default; }
+  .c-sec-body { padding: 14px 16px; }
+  .c-types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .c-chip { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--cream); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 11px; }
+  .c-chip.c-chip-custom { background: #2e2e2e; color: #fff; border-color: #2e2e2e; }
+  .c-types-empty { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 9px 15px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .btn-primary:hover { filter: brightness(0.92); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink); padding: 6px 10px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; }
+  .btn-ghost:hover { background: var(--cream); }
+  .btn-danger { background: none; color: #b8002a; border: 1px solid #b8002a; padding: 6px 10px; font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; }
+
+  .ed-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: flex-start; justify-content: center; z-index: 200; padding: 30px 20px; overflow-y: auto; }
+  .ed-modal-overlay.visible { display: flex; }
+  .ed-modal { background: #fff; width: 100%; max-width: 680px; padding: 28px; border-top: 4px solid var(--accent); position: relative; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .ed-modal h2 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 14px; }
+  .ed-modal-close { position: absolute; top: 8px; right: 14px; background: none; border: none; font-size: 24px; color: var(--muted); cursor: pointer; }
+
+  /* Used by the shared article editor (article-editor.js) */
+  .ed-form .ed-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ed-media {
+    border: 1px solid var(--rule);
+    padding: 14px 16px 6px;
+    margin: 8px 0 14px;
+  }
+  .ed-media legend {
+    padding: 0 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .ed-tip {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -8px 0 12px;
+  }
+
+  /* Used by the shared puzzle editor (puzzle-editor.js) */
+  #bee-modal .ed-form input.letter-cell, #cw-modal .ed-form input.letter-cell { text-align:center; text-transform:uppercase; font-weight:700; font-size:18px; letter-spacing:4px; }
+  #bee-modal .ed-form textarea, #cw-modal .ed-form textarea, #cn-modal .ed-form textarea { font-family: monospace; }
+
+  .ed-form label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+  .ed-form input[type="text"], .ed-form textarea { display: block; width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid var(--rule); font-family: inherit; font-size: 14px; background: #fafafa; box-sizing: border-box; }
+  .ed-form .ed-error { color: #b8002a; font-size: 13px; min-height: 18px; margin: 6px 0 10px; }
+  .ed-form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+  .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin: 6px 0 4px; }
+  .ct-opt { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--ink); cursor: pointer; }
+  .ct-opt input { width: auto; margin: 0; }
+  .cc-hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+  /* Per-section article list */
+  .c-art-list { border-top: 1px solid var(--rule); margin: 0 0 14px; }
+  .c-art { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  .c-art-main { flex: 1 1 320px; min-width: 0; }
+  .c-art-main a { font-family: Georgia, serif; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .c-art-main a:hover { text-decoration: underline; }
+  .c-art-deck { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .c-art-meta { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .c-art-tools { display: flex; gap: 6px; flex-shrink: 0; }
+  .c-art-tools button { padding: 4px 9px; font-size: 11px; }
+  .c-art-empty { font-size: 13px; color: var(--muted); font-style: italic; padding: 10px 0 14px; border-top: 1px solid var(--rule); }
+  .c-badge { display: inline-block; color: #fff; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; padding: 2px 6px; margin-left: 6px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; vertical-align: middle; }
+  .c-badge-custom { background: var(--accent); }
+  .c-badge-featured { background: #c9b458; }
+  .c-badge-scheduled { background: #8a6d00; }
+
+  /* Shared-editing status. Only shown when a shared store is configured. */
+  .wl-sync { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; line-height: 1.55;
+    border: 1px solid var(--rule); border-left: 4px solid var(--accent); background: var(--cream);
+    padding: 11px 14px; margin: 12px 0 0; }
+  .wl-sync[hidden] { display: none; }
+  .wl-sync.is-offline, .wl-sync.is-error { border-left-color: #b8002a; }
+  .wl-sync.is-offline strong, .wl-sync.is-error strong { color: #b8002a; }
+
+  .acm-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .acm-list button { text-align: left; padding: 12px 14px; font-size: 15px; font-weight: 600; }
+</style>
+<link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header>
+<div class="topbar"><div class="topbar-inner"><div><a href="#" class="topbar-cta">Subscribe</a></div><div></div></div></div>
+
+<div class="masthead">
+  <div class="masthead-ornament left" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <div class="masthead-ornament right" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <h1><a href="index.html">The Student Times</a></h1>
+  <div class="dateline">YOUR SCHOOL</div>
+</div>
+</header>
+
+<nav class="sectionnav">
+  <div class="sectionnav-inner"></div>
+</nav>
+
+<main id="main-content" class="container">
+  <div class="section-header">
+    <h2>Editor Dashboard</h2>
+    <span class="see-all" id="content-welcome"></span>
+  </div>
+
+  <div id="no-access" class="account-prompt" style="display:none;">
+    You need <strong>editor</strong> access to manage content.
+    <a href="#" id="prompt-preview">Enter editor preview.</a>
+  </div>
+
+  <div id="editor-view" style="display:none;">
+    <div class="ed-tabs">
+      <a href="editor-content.html" class="active">Content</a>
+      <a href="editor-schedule.html">Schedule</a>
+      <a href="editor-staff.html">Staff &amp; Writers</a>
+      <a href="editor-brand.html" class="ed-tab-brand">Brand design</a>
+    </div>
+
+    <div class="c-toolbar" style="justify-content:space-between;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn-ghost" id="btn-reset">Reset all article changes</button>
+        <button class="btn-ghost" id="btn-reset-demo">Reset all demo data</button>
+      </div>
+      <button class="btn-primary" id="add-section">+ Add section</button>
+    </div>
+
+    <div id="content-sections"></div>
+
+    <!-- ── Tags ─────────────────────────────────────────────────────────── -->
+    <section class="c-publish" id="tags-panel" style="margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;">
+      <h3 style="font-family:Georgia,serif;font-size:20px;margin:0 0 4px;">Tags</h3>
+      <p class="c-intro" style="margin-top:4px;">A short list the masthead agrees on, so a tag means one thing. Writers pick from this list rather than typing their own — that is what stops “Sports”, “sports” and “sport” becoming three separate tag pages. Leave tags switched off if the paper doesn’t want them.</p>
+
+      <div class="checkbox-row" style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+        <input type="checkbox" id="tags-enabled" style="width:auto;margin:0;">
+        <label for="tags-enabled" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);font-weight:600;">Use tags on this paper</label>
+      </div>
+
+      <div id="tags-body">
+        <div class="c-toolbar" style="gap:8px;flex-wrap:wrap;justify-content:flex-start;">
+          <input type="text" id="tag-new" placeholder="e.g., Profiles" maxlength="32"
+                 style="flex:1 1 200px;max-width:280px;padding:8px 10px;border:1px solid var(--rule);font:inherit;font-size:14px;background:#fafafa;">
+          <button class="btn-primary" id="tag-add" type="button">Add tag</button>
+        </div>
+        <p class="c-intro" id="tag-error" role="alert" style="color:#b8002a;min-height:18px;margin:6px 0 8px;"></p>
+        <div id="tags-list"></div>
+      </div>
+    </section>
+
+    <!-- ── Publish & transfer ─────────────────────────────────────────── -->
+    <section class="c-publish" id="wl-publish-panel" style="margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;">
+      <h3 style="font-family:Georgia,serif;font-size:20px;margin:0 0 4px;">Publish &amp; transfer</h3>
+      <!-- One short line, written at runtime, because the honest sentence
+           differs: with shared editing on the site publishes itself; without
+           it, these buttons are the only way anything reaches readers. -->
+      <p class="c-intro" id="wl-publish-lede" style="margin-top:4px;"></p>
+      <div class="c-toolbar" style="gap:8px;flex-wrap:wrap;justify-content:flex-start;">
+        <button class="btn-primary" id="wl-publish-publish">Download to publish</button>
+        <button class="btn-ghost" id="wl-publish-download">Download bundle (.json)</button>
+        <label class="btn-ghost" for="wl-publish-file" style="cursor:pointer;">Load bundle…</label>
+        <input type="file" id="wl-publish-file" accept="application/json,.json" style="display:none;">
+      </div>
+      <p class="c-intro" id="wl-publish-status" role="status" aria-live="polite" style="margin-top:8px;color:var(--muted);"></p>
+      <p class="wl-sync" id="wl-sync-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  </div>
+</main>
+
+<footer></footer>
+
+<!-- Add / edit section modal -->
+<div class="ed-modal-overlay" id="section-modal" role="dialog" aria-modal="true" aria-labelledby="section-modal-title">
+  <div class="ed-modal">
+    <button class="ed-modal-close" aria-label="Close">×</button>
+    <h2 id="section-modal-title">Add section</h2>
+    <div class="ed-form">
+      <label>Section name
+        <input id="sec-name" type="text" placeholder="e.g., Arts" maxlength="60">
+      </label>
+      <label style="margin-bottom:4px;">What will this section hold? <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">(choose one or more)</span></label>
+      <div class="ct-grid" id="ct-grid"></div>
+
+      <p class="cc-hint" id="cf-note" style="display:none;">Custom features are added one at a time — pick
+        <b>Custom feature</b> from <b>Add new content</b> once this section is saved.</p>
+
+      <div class="ed-error" id="sec-error" role="alert"></div>
+      <div class="ed-form-actions">
+        <button class="btn-ghost" data-cancel type="button">Cancel</button>
+        <button class="btn-primary" id="sec-save" type="button">Save section</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add-new-content chooser modal -->
+<div class="ed-modal-overlay" id="addcontent-modal" role="dialog" aria-modal="true" aria-labelledby="addcontent-title">
+  <div class="ed-modal" style="max-width:460px;">
+    <button class="ed-modal-close" aria-label="Close">×</button>
+    <h2 id="addcontent-title">Add new content</h2>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 6px;">Pick what to add to <b id="acm-section"></b>:</p>
+    <div class="acm-list" id="acm-list"></div>
+  </div>
+</div>
+
+<!-- Add a piece: poem, art/photo, or reveal-answer item (edited in-page) -->
+<div class="ed-modal-overlay" id="piece-modal" role="dialog" aria-modal="true" aria-labelledby="piece-modal-title">
+  <div class="ed-modal">
+    <button class="ed-modal-close" aria-label="Close">×</button>
+    <h2 id="piece-modal-title">Add a poem</h2>
+    <p id="pc-sub" style="font-size:13px;color:var(--muted);margin:0 0 16px;"></p>
+    <div class="ed-form">
+      <label>Title
+        <input id="pc-title" type="text" maxlength="120" placeholder="Spring on campus">
+      </label>
+      <div class="ct-grid" style="grid-template-columns:1fr 1fr;gap:0 18px;">
+        <label>Kicker (optional)
+          <input id="pc-kicker" type="text" maxlength="60" placeholder="Student voices">
+        </label>
+        <label>Byline (optional)
+          <input id="pc-byline" type="text" maxlength="80" placeholder="By a student writer">
+        </label>
+      </div>
+
+      <label>Publish date &amp; time <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">(leave blank to publish now; set a future time to schedule)</span>
+        <input type="datetime-local" id="pc-publish">
+      </label>
+
+      <div id="pc-text-wrap">
+        <label><span id="pc-body-label">Body</span>
+          <textarea id="pc-body" rows="10"></textarea>
+        </label>
+        <p class="cc-hint" id="pc-body-hint"></p>
+      </div>
+
+      <div id="pc-image-wrap" style="display:none;">
+        <label>Image URL
+          <input id="pc-image" type="text" placeholder="media/artwork.jpg or https://…">
+        </label>
+        <label>Alt text (describes the image for screen readers)
+          <input id="pc-alt" type="text" maxlength="140">
+        </label>
+      </div>
+
+      <div id="pc-reveal-wrap">
+        <label><span id="pc-reveal-label">Reveal prompt (optional)</span>
+          <input id="pc-reveal-summary" type="text" maxlength="80" placeholder="Reveal the answer">
+        </label>
+        <label><span id="pc-answer-label">Answer (optional)</span>
+          <input id="pc-reveal-answer" type="text" maxlength="200">
+        </label>
+      </div>
+
+      <div class="ed-error" id="pc-error" role="alert"></div>
+      <div class="ed-form-actions">
+        <button class="btn-ghost" data-cancel type="button">Cancel</button>
+        <button class="btn-primary" id="pc-save" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add a video (edited in-page) -->
+<div class="ed-modal-overlay" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+  <div class="ed-modal">
+    <button class="ed-modal-close" aria-label="Close">×</button>
+    <h2 id="video-modal-title">Add a video</h2>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">Paste a YouTube or Vimeo link. The player is embedded on the page, so the video stays where it is hosted.</p>
+    <div class="ed-form">
+      <label>Title
+        <input id="vd-title" type="text" maxlength="140" placeholder="Behind the scenes at the spring musical">
+      </label>
+      <label>Video link
+        <input id="vd-url" type="text" placeholder="https://www.youtube.com/watch?v=…">
+      </label>
+      <label>Publish date &amp; time <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">(leave blank to publish now; set a future time to schedule)</span>
+        <input type="datetime-local" id="v-publish">
+      </label>
+      <div class="ct-grid" style="grid-template-columns:1.2fr 1fr 0.8fr;gap:0 18px;">
+        <label>Byline (optional)
+          <input id="vd-byline" type="text" maxlength="80">
+        </label>
+        <label>Date (optional)
+          <input id="vd-date" type="date">
+        </label>
+        <label>Length (optional)
+          <input id="vd-duration" type="text" maxlength="10" placeholder="9:12">
+        </label>
+      </div>
+      <label>Description (optional)
+        <textarea id="vd-desc" rows="4"></textarea>
+      </label>
+      <div class="ed-error" id="vd-error" role="alert"></div>
+      <div class="ed-form-actions">
+        <button class="btn-ghost" data-cancel type="button">Cancel</button>
+        <button class="btn-primary" id="vd-save" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="articles.js"></script>
+<script src="articles-store.js"></script>
+<script src="tags-store.js"></script>
+<script src="writers.js"></script>
+<script src="article-editor.js"></script>
+<script src="teams.js"></script>
+<script src="teams-store.js"></script>
+<script src="sports-editor.js"></script>
+<script src="puzzles-store.js"></script>
+<script src="puzzle-editor.js"></script>
+<script src="games-store.js"></script>
+<script src="features-store.js"></script>
+<script src="code-editor.js"></script>
+<script src="centerspread.js"></script>
+<script src="centerspread-store.js"></script>
+<script src="videos.js"></script>
+<script src="videos-store.js"></script>
+<script src="submissions.js"></script>
+<script src="auth.js"></script>
+<script src="sync.js"></script>
+<script src="modal-a11y.js"></script>
+<script src="script.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // Four different daily puzzles, so this asks which one.
+  const PUZZLE_KINDS = [
+    { label: "Spelling Bee", hint: "Seven letters, one in the center", open: () => WLPuzzleEditor.openBee({ onSave: renderSections }) },
+    { label: "Mini Crossword", hint: "A small grid with across and down clues", open: () => WLPuzzleEditor.openCrossword({ onSave: renderSections }) },
+    { label: "Connections", hint: "Sixteen words in four hidden groups", open: () => WLPuzzleEditor.openConnections({ onSave: renderSections }) },
+    { label: "Word Search", hint: "A list of words hidden in a letter grid", open: () => WLPuzzleEditor.openWordsearch({ onSave: renderSections }) },
+    { label: "Custom game", hint: "Your own game, written as a self-contained web page", open: () => WLCodeEditor.open({ kind: "game", section: addingToSection, onSave: renderSections }) }
+  ];
+
+  // Sports stats covers three different records, so it asks which one.
+  const SPORTS_KINDS = [
+    { label: "Team", hint: "Record, roster details, played and upcoming games", open: () => WLSportsEditor.openTeam(null, { onSave: renderSections }) },
+    { label: "Game", hint: "A single game on the schedule", open: () => WLSportsEditor.openGame({ onSave: renderSections }) },
+    { label: "Playoff bracket", hint: "Rounds and matchups", open: () => WLSportsEditor.openBracket(null, { onSave: renderSections }) }
+  ];
+
+  // Content type -> the kind of centerspread piece it creates.
+  const PIECE_TYPES = {
+    "Poems": "poem",
+    "Art/photos": "image",
+    "Reveal-answer games": "prose"
+  };
+
+
+  const view = document.getElementById("editor-view");
+  const noAccess = document.getElementById("no-access");
+  const welcome = document.getElementById("content-welcome");
+
+  function gate() {
+    const user = WLAuth.currentUser();
+    if (!user || !WLAuth.isEditor()) {
+      view.style.display = "none"; noAccess.style.display = "block"; welcome.textContent = "";
+      return false;
+    }
+    noAccess.style.display = "none"; view.style.display = "block";
+    welcome.textContent = "Signed in as " + user;
+    return true;
+  }
+
+  // Build the content-type checkbox grid once.
+  (function fillTypeGrid() {
+    const grid = document.getElementById("ct-grid");
+    grid.innerHTML = WLSections.CONTENT_TYPES.map(t =>
+      `<label class="ct-opt"><input type="checkbox" value="${esc(t)}"> ${esc(t)}</label>`
+    ).join("");
+    grid.addEventListener("change", () => {
+      const custom = grid.querySelector('input[value="Custom feature"]');
+      const note = document.getElementById("cf-note");
+      if (note) note.style.display = custom && custom.checked ? "block" : "none";
+    });
+  })();
+
+  function renderSections() {
+    if (!gate()) return;
+    const wrap = document.getElementById("content-sections");
+    itemActions = {};
+    const list = WLSections.list();
+    wrap.innerHTML = list.map((s, i) => {
+      const types = Array.isArray(s.contentTypes) ? s.contentTypes : [];
+      const chips = types.length
+        ? types.map(t => `<span class="c-chip${t === "Custom feature" ? " c-chip-custom" : ""}">${esc(t)}</span>`).join("")
+        : `<span class="c-types-empty">No content types yet — click Edit to choose some.</span>`;
+      const tags =
+        (s.hidden ? `<span class="c-sec-tag c-tag-hidden">Hidden</span>` : "") +
+        (s.locked ? `<span class="c-sec-tag">Locked</span>` : "");
+      const remove = s.locked ? "" : `<button class="btn-danger" data-c="remove" data-name="${esc(s.name)}">Remove</button>`;
+      return `
+        <div class="c-sec${s.hidden ? " c-hidden" : ""}">
+          <div class="c-sec-head">
+            <div><span class="c-sec-name">${esc(s.name)}</span>${tags}</div>
+            <div class="c-sec-tools">
+              <button class="btn-ghost" data-c="up" data-name="${esc(s.name)}" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+              <button class="btn-ghost" data-c="down" data-name="${esc(s.name)}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+              <button class="btn-ghost" data-c="edit" data-name="${esc(s.name)}">Edit</button>
+              <button class="btn-ghost" data-c="hide" data-name="${esc(s.name)}">${s.hidden ? "Show" : "Hide"}</button>
+              ${remove}
+            </div>
+          </div>
+          <div class="c-sec-body">
+            <div class="c-types">${chips}</div>
+            ${contentBlocks(s.name, types)}
+            <button class="btn-primary" data-c="add" data-name="${esc(s.name)}">+ Add new content</button>
+          </div>
+        </div>`;
+    }).join("");
+
+    // Articles whose section was renamed or removed would otherwise vanish from
+    // the dashboard, so they get a trailing card of their own.
+    const orphans = articlesBySection().orphans;
+    if (orphans.length) {
+      wrap.insertAdjacentHTML("beforeend", `
+        <div class="c-sec">
+          <div class="c-sec-head">
+            <div><span class="c-sec-name">Unfiled</span><span class="c-sec-tag">No matching section</span></div>
+          </div>
+          <div class="c-sec-body">
+            <p class="c-types-empty" style="margin:0 0 10px;">These articles point at a section that no longer exists. Edit one to move it into a current section.</p>
+            ${articleRows(orphans, null)}
+          </div>
+        </div>`);
+    }
+
+    wrap.querySelectorAll("[data-c]").forEach(btn => btn.addEventListener("click", () => onSectionAction(btn.dataset.c, btn.dataset.name)));
+    wrap.querySelectorAll("[data-a]").forEach(btn => btn.addEventListener("click", () => onArticleAction(btn.dataset.a, btn.dataset.id)));
+    wrap.querySelectorAll("[data-i]").forEach(btn => btn.addEventListener("click", () => onItemAction(btn.dataset.i, btn.dataset.key)));
+  }
+
+  // ===== Articles inside a section card =====
+  function articlesBySection() {
+    const names = WLSections.articleNames();
+    const bySec = {};
+    names.forEach(n => { bySec[n] = []; });
+    const orphans = [];
+    Object.entries(WLArticles.getAll())
+      .map(([id, a]) => Object.assign({ id }, a))
+      .sort((x, y) => (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0))
+      .forEach(a => { (bySec[a.section] ? bySec[a.section] : orphans).push(a); });
+    return { bySec, orphans };
+  }
+
+  function fmtSchedule(s) {
+    const d = new Date(s);
+    return isNaN(d) ? String(s) : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function articleRows(entries, featuredId) {
+    return `<div class="c-art-list">` + entries.map(a => {
+      const scheduled = a.publishAt && Date.parse(a.publishAt) > Date.now();
+      const badges =
+        (WLArticles.isCustom(a.id) ? `<span class="c-badge c-badge-custom">Edited</span>` : "") +
+        (a.id === featuredId ? `<span class="c-badge c-badge-featured">★ Top story</span>` : "") +
+        (scheduled ? `<span class="c-badge c-badge-scheduled">⏳ ${esc(fmtSchedule(a.publishAt))}</span>` : "");
+      return `
+        <div class="c-art">
+          <div class="c-art-main">
+            <a href="${WL_storyHref(a.id)}" target="_blank">${esc(a.title)}</a>${badges}
+            <div class="c-art-deck">${esc(a.deck || "")}</div>
+            <div class="c-art-meta">${esc(a.byline || "")} · ${esc(a.date || "")}</div>
+          </div>
+          <div class="c-art-tools">
+            <button class="btn-ghost" data-a="feature" data-id="${esc(a.id)}" title="Show this story at the top of its section page and on the front page">${a.id === featuredId ? "Unfeature" : "Feature"}</button>
+            <button class="btn-ghost" data-a="edit" data-id="${esc(a.id)}">Edit</button>
+            <button class="btn-danger" data-a="delete" data-id="${esc(a.id)}">Delete</button>
+          </div>
+        </div>`;
+    }).join("") + `</div>`;
+  }
+
+  // Everything a section holds, listed under its card. Articles keep their own
+  // richer row (deck, badges, Feature); every other type shows title, a short
+  // detail line, and whatever actions its store supports.
+  function contentBlocks(name, types) {
+    let html = types.includes("Articles") ? articlesBlock(name) : "";
+    types.forEach(t => {
+      if (t === "Articles") return;
+      const items = itemsFor(t, name);
+      html += `<div class="c-block">
+          <div class="c-block-head">${esc(t)}<span class="c-block-count">${items.length}</span></div>
+          ${items.length
+            ? items.map(it => `
+                <div class="c-item">
+                  <div class="c-item-main">
+                    <span class="c-item-title">${esc(it.title)}</span>
+                    ${it.meta ? `<div class="c-item-meta">${esc(it.meta)}</div>` : ""}
+                  </div>
+                  <div class="c-art-tools">
+                    ${it.edit ? `<button class="btn-ghost" data-i="edit" data-key="${esc(it.key)}">Edit</button>` : ""}
+                    ${it.remove ? `<button class="btn-danger" data-i="delete" data-key="${esc(it.key)}">Delete</button>` : ""}
+                    ${it.noRemove ? `<button class="btn-danger" disabled title="${esc(it.noRemove)}">Delete</button>` : ""}
+                  </div>
+                </div>`).join("")
+            : `<div class="c-item-empty">Nothing here yet.</div>`}
+        </div>`;
+    });
+    return html;
+  }
+
+  // key -> { edit, remove } for the row buttons, rebuilt on every render.
+  let itemActions = {};
+
+  function reg(key, item) { itemActions[key] = item; return item; }
+
+  function itemsFor(type, sectionName) {
+    const out = [];
+    const cs = window.WLCenterspread, pz = window.WLPuzzles;
+
+    // Everything below is filtered by which section owns it. Without this a
+    // section listed every item of its declared types in the whole paper, so a
+    // new section arrived pre-filled with another section's work.
+    const mine = item => !window.WLSections || WLSections.belongsTo(item, type, sectionName);
+
+    // Anything with a future publish time is finished and waiting. It belongs
+    // in the dashboard, marked, so an editor can see next week's edition taking
+    // shape — and nowhere a reader can reach.
+    const waiting = item =>
+      window.WLSchedule && WLSchedule.isScheduled(item)
+        ? ` · ⏳ ${WLSchedule.format(item.publishAt)}` : "";
+
+    const pieceRows = (label, filter) => {
+      if (!cs) return;
+      cs.list().filter(pc => filter(pc) && mine(pc)).forEach(pc => out.push(reg(`piece:${pc.id}`, {
+        key: `piece:${pc.id}`, title: pc.title || pc.id,
+        meta: (pc.byline || label) + waiting(pc),
+        edit: () => openPieceModal(type, pc.id),
+        remove: () => { cs.remove(pc.id); renderSections(); },
+      })));
+    };
+
+    if (type === "Poems") pieceRows("Poem", pc => pc.type === "poem");
+    if (type === "Art/photos") pieceRows("Art", pc => pc.type === "image");
+    if (type === "Reveal-answer games") pieceRows("Reveal", pc => !!(pc.reveal && (pc.reveal.answer || "").trim()));
+
+    if (type === "Videos" && window.WLVideos) {
+      Object.entries(WLVideos.getAll()).filter(([, v]) => mine(v)).forEach(([id, v]) => out.push(reg(`video:${id}`, {
+        key: `video:${id}`, title: v.title || id,
+        meta: [v.byline, v.date, v.duration].filter(Boolean).join(" · ") + waiting(v),
+        edit: () => openVideoModal(id),
+        remove: () => { WLVideos.remove(id); renderSections(); },
+      })));
+    }
+
+    if (type === "Puzzle games" && pz) {
+      const pools = [
+        ["Spelling Bee", pz.getBeePool(), (i) => WLPuzzleEditor.openBee(i, { onSave: renderSections }), (i) => pz.removeBeeAt(i)],
+        ["Mini Crossword", pz.getCrosswordPool(), (i) => WLPuzzleEditor.openCrossword(i, { onSave: renderSections }), (i) => pz.removeCrosswordAt(i)],
+        ["Connections", pz.getConnectionsPool(), (i) => WLPuzzleEditor.openConnections(i, { onSave: renderSections }), (i) => pz.removeConnectionsAt(i)],
+        ["Word Search", pz.getWordsearchPool(), (i) => WLPuzzleEditor.openWordsearch(i, { onSave: renderSections }), (i) => pz.removeWordsearchAt(i)],
+      ];
+      pools.forEach(([label, pool, openAt, removeAt]) => {
+        const list = (pool || []).filter(mine);
+        list.forEach((entry, i) => {
+          const key = `puzzle:${label}:${i}`;
+          // Emptying a pool makes the store fall back to the shipped puzzle, so
+          // deleting the last one of a type would look like nothing happened.
+          // Say so instead of offering a button that does nothing.
+          const last = list.length === 1;
+          out.push(reg(key, {
+            key, title: `${label} ${i + 1}`, meta: puzzleSummary(label, entry),
+            edit: () => openAt(i),
+            remove: last ? null : () => { removeAt(i); renderSections(); },
+            noRemove: last ? "The last " + label + " can't be removed — turn off Puzzle games for this section instead." : "",
+          }));
+        });
+      });
+      if (window.WLGamesStore) {
+        WLGamesStore.getAll().filter(mine).forEach(g => out.push(reg(`game:${g.id}`, {
+          key: `game:${g.id}`, title: g.title || g.id, meta: (g.description || "Custom game") + waiting(g),
+          edit: () => WLCodeEditor.open({ kind: "game", id: g.id, onSave: renderSections }),
+          remove: () => { WLGamesStore.remove(g.id); renderSections(); },
+        })));
+      }
+    }
+
+    if (type === "Custom feature" && window.WLFeatures) {
+      WLFeatures.getAll().filter(mine).forEach(f => out.push(reg(`feature:${f.id}`, {
+        key: `feature:${f.id}`, title: f.title || f.id, meta: (f.description || "Custom feature") + waiting(f),
+        edit: () => WLCodeEditor.open({ kind: "feature", id: f.id, onSave: renderSections }),
+        remove: () => { WLFeatures.remove(f.id); renderSections(); },
+      })));
+    }
+
+    if (type === "Sports stats" && window.WLTeams) {
+      Object.entries(WLTeams.getAllTeams()).filter(([, t]) => mine(t)).forEach(([slug, t]) => out.push(reg(`team:${slug}`, {
+        key: `team:${slug}`, title: t.name || slug,
+        meta: `${t.sport || ""} · ${t.record ? `${t.record.w}-${t.record.l}` : ""}`.trim(),
+        edit: () => WLSportsEditor.openTeam(slug, { onSave: renderSections }),
+        remove: () => { WLTeams.removeTeam(slug); renderSections(); },
+      })));
+      Object.entries(WLTeams.getAllBrackets()).filter(([, b]) => mine(b)).forEach(([slug, b]) => out.push(reg(`bracket:${slug}`, {
+        key: `bracket:${slug}`, title: b.title || slug, meta: "Playoff bracket",
+        edit: () => WLSportsEditor.openBracket(slug, { onSave: renderSections }),
+        remove: () => { WLTeams.removeBracket(slug); renderSections(); },
+      })));
+    }
+
+    return out;
+  }
+
+  function puzzleSummary(label, entry) {
+    if (!entry) return "";
+    if (label === "Spelling Bee") return `${entry.center || "?"} · ${(entry.words || []).length} words`;
+    if (label === "Word Search") return `${(entry.words || []).length} words`;
+    if (label === "Connections") return (entry.groups || []).map(g => g.category).filter(Boolean).join(", ");
+    if (label === "Mini Crossword") return (entry.rows || []).join(" / ");
+    return "";
+  }
+
+  function onItemAction(act, key) {
+    const item = itemActions[key];
+    if (!item) return;
+    if (act === "edit" && item.edit) { item.edit(); return; }
+    if (act === "delete" && item.remove) {
+      if (!confirm(`Delete “${item.title}”?`)) return;
+      item.remove();
+    }
+  }
+
+  function articlesBlock(name) {
+    const entries = articlesBySection().bySec[name] || [];
+    if (!entries.length) return `<div class="c-art-empty">No articles in this section yet.</div>`;
+    return articleRows(entries, WLArticles.getFeaturedId(name) || null);
+  }
+
+  function onArticleAction(act, id) {
+    const a = WLArticles.getById(id);
+    if (!a) return;
+    if (act === "edit") { WLArticleEditor.open(id, { onSave: renderSections }); return; }
+    if (act === "feature") {
+      const current = WLArticles.getFeaturedId(a.section);
+      WLArticles.setFeatured(a.section, current === id ? null : id);
+      renderSections();
+      return;
+    }
+    if (act === "delete") {
+      if (!confirm(`Delete "${a.title}"? This can be undone with "Reset all article changes."`)) return;
+      WLArticles.remove(id);
+      renderSections();
+    }
+  }
+
+  function run(fn) { try { fn(); } catch (e) { alert(e.message || String(e)); } }
+
+  function onSectionAction(action, name) {
+    switch (action) {
+      case "up":   return run(() => WLSections.move(name, -1));
+      case "down": return run(() => WLSections.move(name, 1));
+      case "hide": {
+        const s = WLSections.find(name);
+        return run(() => WLSections.setHidden(name, !(s && s.hidden)));
+      }
+      case "remove":
+        if (!confirm(`Remove the "${name}" section?`)) return;
+        return run(() => WLSections.remove(name));
+      case "edit": return openSectionModal(name);
+      case "add":  return openAddContent(name);
+    }
+  }
+
+  // ===== Add / edit section =====
+  let editingName = null;
+  function openSectionModal(name) {
+    editingName = name || null;
+    const s = editingName ? WLSections.find(editingName) : null;
+    document.getElementById("section-modal-title").textContent = s ? "Edit section" : "Add section";
+    document.getElementById("sec-error").textContent = "";
+    const nameEl = document.getElementById("sec-name");
+    nameEl.value = s ? s.name : "";
+    nameEl.disabled = !!(s && s.locked); // locked sections keep their name
+    const types = (s && Array.isArray(s.contentTypes)) ? s.contentTypes : [];
+    document.querySelectorAll("#ct-grid input").forEach(cb => { cb.checked = types.includes(cb.value); });
+    const note = document.getElementById("cf-note");
+    if (note) note.style.display = types.includes("Custom feature") ? "block" : "none";
+    document.getElementById("section-modal").classList.add("visible");
+  }
+
+  document.getElementById("add-section").addEventListener("click", () => openSectionModal());
+  document.getElementById("sec-save").addEventListener("click", () => {
+    const err = document.getElementById("sec-error"); err.textContent = "";
+    const name = document.getElementById("sec-name").value.trim();
+    const types = Array.from(document.querySelectorAll("#ct-grid input:checked")).map(cb => cb.value);
+    if (!editingName && !name) { err.textContent = "Enter a section name."; return; }
+
+    run(() => {
+      if (editingName) {
+        // Rename if changed (locked sections keep their name), then update types.
+        const s = WLSections.find(editingName);
+        if (!s.locked && name && name !== editingName) WLSections.rename(editingName, name);
+        const target = (!s.locked && name) ? name : editingName;
+        WLSections.setContentTypes(target, types);
+      } else {
+        WLSections.add(name, { contentTypes: types });
+      }
+      closeModals();
+    });
+  });
+
+  // ===== Add new content =====
+  function openAddContent(name) {
+    const types = WLSections.contentTypes(name);
+    if (!types.length) {
+      alert(`Give “${name}” some content types first — click Edit.`);
+      return;
+    }
+    if (types.length === 1) { goAddContent(name, types[0]); return; }
+    document.getElementById("acm-section").textContent = name;
+    document.getElementById("acm-list").innerHTML = types.map(t =>
+      `<button class="btn-ghost" data-acm="${esc(t)}" data-name="${esc(name)}">${esc(t)}</button>`
+    ).join("");
+    document.querySelectorAll("#acm-list [data-acm]").forEach(b =>
+      b.addEventListener("click", () => { closeModals(); goAddContent(b.dataset.name, b.dataset.acm); }));
+    document.getElementById("addcontent-modal").classList.add("visible");
+  }
+
+  function openKindChooser(label, kinds) {
+    document.getElementById("acm-section").textContent = label;
+    document.getElementById("acm-list").innerHTML = kinds.map((k, i) =>
+      `<button class="btn-ghost" data-sk="${i}">${esc(k.label)}<span style="display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px;">${esc(k.hint)}</span></button>`
+    ).join("");
+    document.querySelectorAll("#acm-list [data-sk]").forEach(b =>
+      b.addEventListener("click", () => { closeModals(); kinds[+b.dataset.sk].open(); }));
+    document.getElementById("addcontent-modal").classList.add("visible");
+  }
+
+  function goAddContent(name, type) {
+    addingToSection = name;
+    if (type === "Custom feature") { WLCodeEditor.open({ kind: "feature", section: name, onSave: renderSections }); return; }
+    if (PIECE_TYPES[type]) { openPieceModal(type); return; }
+    if (type === "Videos") { openVideoModal(); return; }
+    if (type === "Articles") { WLArticleEditor.open(null, { section: name, onSave: renderSections }); return; }
+    if (type === "Sports stats") { openKindChooser("Sports stats", SPORTS_KINDS); return; }
+    if (type === "Puzzle games") { openKindChooser("Puzzle games", PUZZLE_KINDS); return; }
+    // Every type in WLSections.CONTENT_TYPES is handled above. This only fires
+    // if a new type is added to the store without an editor to go with it.
+    alert(`"${type}" doesn't have an editor yet.`);
+  }
+
+  // The section an "Add new content" click came from. Every item created that
+  // way belongs to it — otherwise it would fall back to the first section
+  // declaring its type and appear under somebody else's card.
+  let addingToSection = null;
+
+  // ===== Add a piece: poems, art/photos, reveal-answer items =====
+  let pieceType = "poem";
+  let pieceNeedsAnswer = false;
+
+  const PIECE_COPY = {
+    poem: {
+      heading: "Add a poem",
+      sub: "Leave a blank line between stanzas. Every line break is kept as written.",
+      body: "Poem",
+      hint: "Line breaks and stanza spacing appear on the page exactly as typed."
+    },
+    image: {
+      heading: "Add art or a photo",
+      sub: "Point to an image file and describe what it shows.",
+      body: "Caption (optional)",
+      hint: ""
+    },
+    prose: {
+      heading: "Add a reveal-answer item",
+      sub: "Write the prompt readers see first, then the answer they reveal by clicking.",
+      body: "Prompt",
+      hint: "This is the riddle, question, or clue shown before the answer is revealed."
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const PIECE_FIELDS = ["pc-title", "pc-kicker", "pc-byline", "pc-body",
+    "pc-image", "pc-alt", "pc-reveal-summary", "pc-reveal-answer", "pc-publish"];
+
+  function slugify(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+
+  let pieceEditingId = null;
+
+  function openPieceModal(contentType, id) {
+    pieceEditingId = id || null;
+    pieceType = PIECE_TYPES[contentType] || "poem";
+    pieceNeedsAnswer = contentType === "Reveal-answer games";
+    const copy = PIECE_COPY[pieceType];
+
+    $("piece-modal-title").textContent = copy.heading;
+    $("pc-sub").textContent = copy.sub;
+    $("pc-body-label").textContent = copy.body;
+    $("pc-body-hint").textContent = copy.hint;
+    $("pc-body-hint").style.display = copy.hint ? "block" : "none";
+
+    const isImage = pieceType === "image";
+    $("pc-text-wrap").style.display = isImage ? "none" : "block";
+    $("pc-image-wrap").style.display = isImage ? "block" : "none";
+    $("pc-reveal-label").textContent = pieceNeedsAnswer ? "Reveal prompt" : "Reveal prompt (optional)";
+    $("pc-answer-label").textContent = pieceNeedsAnswer ? "Answer" : "Answer (optional)";
+
+    PIECE_FIELDS.forEach(f => { $(f).value = ""; });
+    if (pieceEditingId && window.WLCenterspread) {
+      const pc = WLCenterspread.getById(pieceEditingId);
+      if (pc) {
+        $("piece-modal-title").textContent = "Edit " + (copy.heading.replace(/^Add (a|an) /, ""));
+        $("pc-title").value = pc.title || "";
+        $("pc-kicker").value = pc.kicker || "";
+        $("pc-byline").value = pc.byline || "";
+        $("pc-body").value = pc.body || "";
+        $("pc-image").value = pc.image || "";
+        $("pc-alt").value = pc.alt || "";
+        $("pc-publish").value = pc.publishAt || "";
+        if (pc.reveal) {
+          $("pc-reveal-summary").value = pc.reveal.summary || "";
+          $("pc-reveal-answer").value = pc.reveal.answer || "";
+        }
+        // Edit the piece as the kind it actually is, not the block it sat under.
+        if (pc.type) pieceType = pc.type;
+        const isImg = pieceType === "image";
+        $("pc-text-wrap").style.display = isImg ? "none" : "block";
+        $("pc-image-wrap").style.display = isImg ? "block" : "none";
+      }
+    }
+    $("pc-error").textContent = "";
+    $("piece-modal").classList.add("visible");
+    $("pc-title").focus();
+  }
+
+  function savePiece() {
+    const err = $("pc-error");
+    err.textContent = "";
+
+    const title = $("pc-title").value.trim();
+    if (!title) { err.textContent = "Give this a title."; return; }
+
+    const piece = { type: pieceType, title: title };
+    const kicker = $("pc-kicker").value.trim();
+    const byline = $("pc-byline").value.trim();
+    if (kicker) piece.kicker = kicker;
+    if (byline) piece.byline = byline;
+
+    if (pieceType === "image") {
+      const image = $("pc-image").value.trim();
+      if (!image) { err.textContent = "Add the image URL."; return; }
+      piece.image = image;
+      const alt = $("pc-alt").value.trim();
+      if (alt) piece.alt = alt;
+      const caption = $("pc-body").value.trim();
+      if (caption) piece.body = caption;
+    } else {
+      const body = $("pc-body").value.trim();
+      if (!body) { err.textContent = "Add the text."; return; }
+      piece.body = body;
+    }
+
+    const answer = $("pc-reveal-answer").value.trim();
+    if (pieceNeedsAnswer && !answer) { err.textContent = "Add the answer readers will reveal."; return; }
+    if (answer) {
+      piece.reveal = { summary: $("pc-reveal-summary").value.trim() || "Reveal the answer", answer: answer };
+    }
+
+    // Keep the id when editing; derive a fresh unique one when adding.
+    let id = pieceEditingId;
+    if (!id) {
+      const taken = WLCenterspread.list().map(p => p.id);
+      const base = slugify(title) || "piece";
+      id = base;
+      for (let n = 2; taken.indexOf(id) !== -1; n++) id = base + "-" + n;
+    }
+
+    // A new piece belongs to the section it was added from; an edited one keeps
+    // whoever already owns it.
+    const existing = pieceEditingId && WLCenterspread.list().find(p => p.id === pieceEditingId);
+    const owner = (existing && existing.section) || addingToSection;
+    if (owner) piece.section = owner;
+
+    const pubAt = $("pc-publish").value.trim();
+    if (pubAt) piece.publishAt = pubAt;
+
+    const res = WLCenterspread.save(id, piece);
+    if (!res || res.ok === false) {
+      err.textContent = "Could not save. Your browser storage may be full.";
+      return;
+    }
+    closeModals();
+    renderSections();
+  }
+
+  // ===== Add a video =====
+  const VIDEO_FIELDS = ["vd-title", "vd-url", "vd-byline", "vd-date", "vd-duration", "vd-desc", "v-publish"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+
+  // <input type="date"> gives YYYY-MM-DD; videos display a written-out date.
+  function prettyDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return "";
+    const month = MONTHS[Number(m[2]) - 1];
+    return month ? `${month} ${Number(m[3])}, ${m[1]}` : "";
+  }
+
+  let videoEditingId = null;
+
+  function isoFromPretty(pretty) {
+    const m = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(String(pretty || "").trim());
+    if (!m) return "";
+    const i = MONTHS.indexOf(m[1]);
+    if (i < 0) return "";
+    return `${m[3]}-${String(i + 1).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}`;
+  }
+
+  function openVideoModal(id) {
+    videoEditingId = id || null;
+    VIDEO_FIELDS.forEach(f => { $(f).value = ""; });
+    document.getElementById("video-modal-title").textContent = videoEditingId ? "Edit video" : "Add a video";
+    if (videoEditingId && window.WLVideos) {
+      const v = WLVideos.getAll()[videoEditingId];
+      if (v) {
+        $("vd-title").value = v.title || "";
+        $("vd-url").value = v.url || "";
+        $("vd-byline").value = v.byline || "";
+        $("vd-duration").value = v.duration || "";
+        $("vd-desc").value = v.description || "";
+        $("vd-date").value = isoFromPretty(v.date);
+        $("v-publish").value = v.publishAt || "";
+      }
+    }
+    $("vd-error").textContent = "";
+    $("video-modal").classList.add("visible");
+    $("vd-title").focus();
+  }
+
+  function saveVideo() {
+    const err = $("vd-error");
+    err.textContent = "";
+
+    const title = $("vd-title").value.trim();
+    if (!title) { err.textContent = "Give the video a title."; return; }
+
+    const url = $("vd-url").value.trim();
+    if (!url) { err.textContent = "Paste the video link."; return; }
+    if (!WLVideos.parseVideo(url)) {
+      err.textContent = "That is not a YouTube or Vimeo link. Copy the address from the video's own page.";
+      return;
+    }
+
+    const data = { title: title, url: url };
+    const byline = $("vd-byline").value.trim();
+    const date = prettyDate($("vd-date").value);
+    const duration = $("vd-duration").value.trim();
+    const desc = $("vd-desc").value.trim();
+    if (byline) data.byline = byline;
+    if (date) data.date = date;
+    if (duration) data.duration = duration;
+    if (desc) data.description = desc;
+
+    let id = videoEditingId;
+    if (!id) {
+      const taken = Object.keys(WLVideos.getAll());
+      const base = slugify(title) || "video";
+      id = base;
+      for (let n = 2; taken.indexOf(id) !== -1; n++) id = base + "-" + n;
+    }
+
+    // A new video belongs to the section it was added from; an edited one keeps
+    // whoever already owns it.
+    const existingVideo = videoEditingId && WLVideos.getAll()[videoEditingId];
+    const videoOwner = (existingVideo && existingVideo.section) || addingToSection;
+    if (videoOwner) data.section = videoOwner;
+
+    const vPubAt = document.getElementById("v-publish").value.trim();
+    if (vPubAt) data.publishAt = vPubAt;
+
+    WLVideos.save(id, data);
+    closeModals();
+    renderSections();
+  }
+
+  // ===== Modals =====
+  function closeModals() { document.querySelectorAll(".ed-modal-overlay").forEach(m => m.classList.remove("visible")); }
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    if (!confirm("Discard ALL article changes (new articles, edits, deletions) and restore the original article set? This cannot be undone.")) return;
+    WLArticles.reset();
+    renderSections();
+  });
+
+  // Wipes every saved change across the site so the demo shows shipped content.
+  // Keeps the editor-preview session so the reviewer stays in the dashboard.
+  document.getElementById("btn-reset-demo").addEventListener("click", () => {
+    if (!confirm("Reset ALL demo data in this browser? This clears every saved change across the whole site (articles, sections, brand design, layout, videos, sports, etc.) and restores the site's shipped content. This cannot be undone.")) return;
+    Object.keys(localStorage)
+      .filter(k => k.startsWith("wl_") && k !== "wl_preview_role")
+      .forEach(k => localStorage.removeItem(k));
+    location.reload();
+  });
+
+  document.getElementById("pc-save").addEventListener("click", savePiece);
+  document.getElementById("vd-save").addEventListener("click", saveVideo);
+  document.querySelectorAll(".ed-modal-close, [data-cancel]").forEach(b => b.addEventListener("click", closeModals));
+  document.querySelectorAll(".ed-modal-overlay").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".ed-modal-overlay.visible")) closeModals(); });
+
+
+  // ===== Tags =====
+  //  A list the masthead keeps, rather than a free-text box. Renaming or
+  //  removing a tag here rewrites every article carrying it, which is the whole
+  //  reason the list exists — a tag has to keep meaning one thing.
+  const tagsEnabledEl = $("tags-enabled");
+  const tagsBody = $("tags-body");
+  const tagNewEl = $("tag-new");
+  const tagErrEl = $("tag-error");
+
+  function tagSay(msg) { tagErrEl.textContent = msg || ""; }
+
+  function renderTags() {
+    if (!window.WLTags) return;
+    const on = WLTags.isEnabled();
+    tagsEnabledEl.checked = on;
+    // Dimmed rather than hidden: the list is still there, and an editor can see
+    // what turning it back on would restore.
+    tagsBody.style.opacity = on ? "1" : "0.45";
+    tagsBody.querySelectorAll("input,button").forEach(el => { el.disabled = !on; });
+
+    const list = WLTags.list();
+    const host = $("tags-list");
+    if (!list.length) {
+      host.innerHTML = `<div class="c-item-empty">No tags yet. Add the few this paper actually uses.</div>`;
+      return;
+    }
+    host.innerHTML = list.map(t => `
+      <div class="c-item">
+        <div class="c-item-main"><span class="c-item-title">${esc(t)}</span>
+          <div class="c-item-meta">${WLArticles.getAll ? Object.values(WLArticles.getAll()).filter(a => (a.tags||[]).some(x => x.toLowerCase() === t.toLowerCase())).length : 0} article(s)</div>
+        </div>
+        <div class="c-art-tools">
+          <button class="btn-ghost" data-tag-rename="${esc(t)}">Rename</button>
+          <button class="btn-danger" data-tag-remove="${esc(t)}">Delete</button>
+        </div>
+      </div>`).join("");
+
+    host.querySelectorAll("[data-tag-rename]").forEach(b => b.addEventListener("click", () => {
+      const from = b.dataset.tagRename;
+      const to = prompt(`Rename “${from}” to:`, from);
+      if (to === null) return;
+      const res = WLTags.rename(from, to);
+      tagSay(res.ok ? "" : res.error);
+      renderTags(); renderSections();
+    }));
+    host.querySelectorAll("[data-tag-remove]").forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.tagRemove;
+      if (!confirm(`Delete the tag “${t}”? It will be removed from every article that carries it.`)) return;
+      WLTags.remove(t);
+      tagSay(""); renderTags(); renderSections();
+    }));
+  }
+
+  tagsEnabledEl.addEventListener("change", () => {
+    WLTags.setEnabled(tagsEnabledEl.checked);
+    tagSay(""); renderTags();
+  });
+
+  $("tag-add").addEventListener("click", () => {
+    const res = WLTags.add(tagNewEl.value);
+    tagSay(res.ok ? "" : res.error);
+    if (res.ok) tagNewEl.value = "";
+    renderTags();
+  });
+  tagNewEl.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("tag-add").click(); } });
+
+  document.addEventListener("wl-tags-change", renderTags);
+  renderTags();
+
+  document.getElementById("prompt-preview").addEventListener("click", (e) => { e.preventDefault(); WLAuth.enableEditorPreview(); });
+
+  // Section cards list every kind of content, so they have to redraw when any
+  // kind changes — not just articles. The modals call renderSections directly
+  // on save, which hid this; a change from anywhere else (loading a content
+  // bundle, or another tab) left the cards showing stale contents.
+  [
+    "wl-articles-change", "wl-auth-change", "wl-sections-change",
+    "wl-centerspread-change", "wl-videos-change", "wl-puzzles-change",
+    "wl-features-change", "wl-games-change", "wl-teams-change",
+  ].forEach(evt => document.addEventListener(evt, renderSections));
+  renderSections();
+})();
+</script>
+</body>
+</html>

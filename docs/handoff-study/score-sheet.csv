@@ -1,0 +1,10 @@
+participant,date,guide_commit,used_github_before,used_a_site_editor_before,task,started,said_done,minutes,result_correct_in_private_window,help_level_0_to_4,first_stuck_at_step,notes
+P1,,,,,1 publish,,,,,,,
+P1,,,,,2 correct,,,,,,,
+P1,,,,,3 restore,,,,,,,
+P2,,,,,1 publish,,,,,,,
+P2,,,,,2 correct,,,,,,,
+P2,,,,,3 restore,,,,,,,
+P3,,,,,1 publish,,,,,,,
+P3,,,,,2 correct,,,,,,,
+P3,,,,,3 restore,,,,,,,

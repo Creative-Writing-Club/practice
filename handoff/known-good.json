@@ -1,0 +1,23 @@
+{
+  "format": "newspaper-content-bundle",
+  "version": 1,
+  "data": {
+    "wl_articles_deleted": [],
+    "wl_articles_custom": {
+      "robotics-state": {
+        "title": "Robotics team advences to state",
+        "deck": "The team placed second at the regional qualifier on Saturday.",
+        "section": "News",
+        "byline": "Practice Reporter",
+        "date": "December 30, 2026",
+        "tags": [
+          "Robotics"
+        ],
+        "body": [
+          "The robotics team finished second at the regional qualifier on Saturday and will compete at the state championship in February.",
+          "We rebuilt the arm twice, the team captain said, and it held."
+        ]
+      }
+    }
+  }
+}

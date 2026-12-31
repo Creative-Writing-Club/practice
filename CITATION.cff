@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use First Edition, please cite it using the metadata in this file."
+type: software
+title: "First Edition: a zero-build publishing platform for student newspapers"
+version: 1.2.0
+doi: 10.5281/zenodo.24636089
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/ariel-378/First-Edition"
+url: "https://ariel-378.github.io/First-Edition/"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23445561
+    description: "Concept DOI for all versions"
+abstract: >-
+  A free, open-source website and editor dashboard for student newspapers, written in
+  plain HTML, CSS and JavaScript with no build step, no framework and no runtime
+  dependencies. It runs on GitHub Pages or inside a school's existing website platform,
+  which supplies sign-in and decides who is an editor. Every published story is also
+  emitted as a static page so links preview in group chats; a WordPress or SNO archive
+  imports in one command; 1,151 automated checks in 26 jsdom suites drive the real pages.
+keywords:
+  - student journalism
+  - scholastic press
+  - static web publishing
+  - zero-dependency software
+  - content management
+  - GitHub Pages
+  - web accessibility
+authors:
+  - family-names: Pollard
+    given-names: Ariel L.
+    affiliation: "Maret School, Washington, DC"
+    orcid: "https://orcid.org/0009-0002-5287-7579"
+preferred-citation:
+  type: report
+  title: "First Edition: a zero-build publishing platform for student newspapers"
+  authors:
+    - family-names: Pollard
+      given-names: Ariel L.
+      affiliation: "Maret School, Washington, DC"
+      orcid: "https://orcid.org/0009-0002-5287-7579"
+  publisher:
+    name: Zenodo
+  year: 2026
+  doi: 10.5281/zenodo.23455214
+  notes: "Preprint"

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-wl-name="The Wildcat Times" data-wl-school="East High School">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tag — The Wildcat Times</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css" />
+<script src="storage.js"></script>
+<script src="schedule.js"></script>
+<script src="config.js"></script>
+<script src="brand-store.js"></script>
+<script src="published-content.js"></script>
+<script src="content-bundle.js"></script>
+<script src="brand.js"></script>
+<script src="sections-store.js"></script>
+<script src="story-url.js"></script>
+<script src="nav.js"></script>
+<link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header>
+<div class="topbar"><div class="topbar-inner"><div><a href="#" class="topbar-cta">Subscribe</a></div><div></div></div></div>
+
+<div class="masthead">
+  <div class="masthead-ornament left" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <div class="masthead-ornament right" aria-hidden="true"><img src="media/ornament.svg" alt="" width="60" height="30"></div>
+  <h1><a href="index.html">The Student Times</a></h1>
+  <div class="dateline" data-wl-text="tag-dateline">YOUR SCHOOL</div>
+</div>
+</header>
+
+<nav class="sectionnav">
+  <div class="sectionnav-inner"></div>
+</nav>
+
+<main id="main-content" class="container">
+  <header class="section-hero">
+    <div class="kicker" id="tag-kicker">Topic</div>
+    <h2 id="tag-heading">Tag</h2>
+    <div class="section-hero-flourish" aria-hidden="true">
+      <svg viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 4 12 Q 25 2 45 12 Q 60 20 75 12 Q 95 2 115 12 Q 130 20 145 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="80" cy="12" r="3" fill="currentColor"/>
+        <circle cx="156" cy="12" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+    <p class="section-hero-deck" id="tag-summary">Every story filed under this topic.</p>
+  </header>
+
+  <div data-move-group="tag-main">
+    <div id="tag-results" data-move-key="results" data-move-label="Tagged articles"></div>
+
+    <section style="margin-top: 40px;" data-move-key="tag-cloud" data-move-label="Browse all tags">
+      <h3 style="font-family: Georgia, serif; font-size: 18px; border-bottom: 2px solid var(--ink); padding-bottom: 4px;" data-wl-text="tag-browse-heading">Browse all tags</h3>
+      <div class="tag-cloud" id="tag-cloud"></div>
+    </section>
+  </div>
+
+  <div class="page-flourish" aria-hidden="true">
+    <svg viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 20 48 C 40 22, 68 22, 80 44 C 88 58, 72 68, 64 60 C 58 53, 70 46, 76 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="100" cy="38" r="2.5" fill="currentColor"/>
+      <circle cx="115" cy="35" r="2" fill="currentColor"/>
+      <circle cx="128" cy="32" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+</main>
+
+<footer></footer>
+
+<script src="articles.js"></script>
+<script src="articles-store.js"></script>
+<script src="tags-store.js"></script>
+<script src="writers.js"></script>
+<script src="submissions.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="text-editor.js"></script>
+<script src="layout-editor.js"></script>
+<script>
+(function () {
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  const params = new URLSearchParams(location.search);
+  const tag = (params.get("tag") || "").toLowerCase().trim();
+
+  const all = WLArticles.getAll();
+  const entries = Object.entries(all).map(([id, a]) => ({ id, ...a })).filter(a => WLArticles.isVisible(a));
+
+  // Collect all tags for the cloud
+  const tagCounts = {};
+  // Only tags the editors still keep. WLTags.visibleFor returns nothing when
+  // the paper has tags switched off, so the cloud empties rather than listing
+  // a taxonomy the site no longer uses.
+  const tagsOf = a => (window.WLTags ? WLTags.visibleFor(a) : (a.tags || []));
+  entries.forEach(a => tagsOf(a).forEach(t => {
+    const key = t.toLowerCase();
+    tagCounts[key] = (tagCounts[key] || 0) + 1;
+  }));
+
+  const cloud = document.getElementById("tag-cloud");
+  const tags = Object.keys(tagCounts).sort();
+  cloud.innerHTML = tags.length
+    ? tags.map(t => `<a class="tag-chip" href="${WL_rootHref(`tag.html?tag=${encodeURIComponent(t)}`)}">${escapeHtml(t)} <span class="tag-count">${tagCounts[t]}</span></a>`).join("")
+    : `<p style="font-size:14px; color: var(--muted); font-style: italic;">No tags have been added yet. Editors can add tags to any article from the dashboard.</p>`;
+
+  if (!tag) {
+    document.getElementById("tag-heading").textContent = "All tags";
+    document.getElementById("tag-summary").textContent = "";
+    document.getElementById("tag-results").innerHTML = `<p class="search-empty">Pick a tag below to see its articles.</p>`;
+    return;
+  }
+
+  // Filter articles by tag
+  const matches = entries
+    .filter(a => tagsOf(a).some(t => t.toLowerCase() === tag))
+    .sort((x, y) => (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0));
+
+  document.getElementById("tag-heading").textContent = `#${tag}`;
+  document.getElementById("tag-summary").textContent = `${matches.length} article${matches.length === 1 ? "" : "s"}`;
+  document.title = `#${tag} — The Student Times`;
+
+  const results = document.getElementById("tag-results");
+  if (matches.length === 0) {
+    results.innerHTML = `<p class="search-empty">No articles tagged with "${escapeHtml(tag)}" yet.</p>`;
+    return;
+  }
+  results.innerHTML = matches.map(a => `
+    <article class="search-result">
+      <div class="kicker">${escapeHtml(a.section)}</div>
+      <h3><a href="${WL_storyHref(a.id)}">${escapeHtml(a.title)}</a></h3>
+      <p>${escapeHtml(a.deck)}</p>
+      <div class="byline">By ${escapeHtml(a.byline)} · ${escapeHtml(a.date)}</div>
+    </article>
+  `).join("");
+})();
+</script>
+</body>
+</html>
